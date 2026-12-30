@@ -76,3 +76,4 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'gh release create failed' }
           Write-Host "published $tag"
           Write-Host "installer: https://github.com/$($env:FEED)/releases/download/$tag/$assetName"
+
