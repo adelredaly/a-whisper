@@ -1,0 +1,367 @@
+l-general	Pane	TAURI_DRAG_RESIZE_WINDOW
+l-general	Pane	A Whisper
+l-general	Pane	A Whisper - Web content
+l-general	Document	A Whisper
+l-general	Button	General
+l-general	Button	History
+l-general	Button	System Audio
+l-general	Button	Models
+l-general	Button	Advanced
+l-general	Button	Post Process
+l-general	Button	Debug
+l-general	Button	About
+l-general	Hyperlink	adelredaly
+l-general	Button	Collapse
+l-general	Text	General
+l-general	Text	Dictation
+l-general	Text	Transcribe Shortcut
+l-general	Button	More information
+l-general	Text	Ctrl + Space
+l-general	Text	Shortcut Behavior
+l-general	Button	More information
+l-general	Button	Auto
+l-general	Text	Cancel Shortcut
+l-general	Button	More information
+l-general	Text	Escape
+l-general	Text	Languages
+l-general	Text	Preferred Languages
+l-general	Button	More information
+l-general	Text	English
+l-general	Button	Add another
+l-general	Text	Sound
+l-general	Text	Microphone
+l-general	Button	More information
+l-general	Button	Default
+l-general	Text	Mute While Recording
+l-general	Button	More information
+l-general	Text	Audio Feedback
+l-general	Button	More information
+l-general	CheckBox	Audio Feedback
+l-general	Text	Output Device
+l-general	Button	More information
+l-general	Button	Default
+l-general	Text	Volume
+l-general	Button	More information
+l-general	Slider	Volume
+l-general	Text	100%
+l-general	Button	Choose a model
+l-general	Button	Check now
+l-general	Text	•
+l-general	Text	v
+l-general	Text	0.13.19
+l-general	Button	Minimize
+l-general	Button	Maximize
+l-general	Button	Close
+l-history	Pane	TAURI_DRAG_RESIZE_WINDOW
+l-history	Pane	A Whisper
+l-history	Pane	A Whisper - Web content
+l-history	Document	A Whisper
+l-history	Button	General
+l-history	Button	History
+l-history	Button	System Audio
+l-history	Button	Models
+l-history	Button	Advanced
+l-history	Button	Post Process
+l-history	Button	Debug
+l-history	Button	About
+l-history	Hyperlink	adelredaly
+l-history	Button	Collapse
+l-history	Text	History
+l-history	Button	Transcribe File
+l-history	Button	Open Recordings Folder
+l-history	Text	No transcriptions yet. Start recording to build your history!
+l-history	Button	Choose a model
+l-history	Button	Check now
+l-history	Text	•
+l-history	Text	v
+l-history	Text	0.13.19
+l-history	Button	Minimize
+l-history	Button	Maximize
+l-history	Button	Close
+l-systemaudio	Pane	TAURI_DRAG_RESIZE_WINDOW
+l-systemaudio	Pane	A Whisper
+l-systemaudio	Pane	A Whisper - Web content
+l-systemaudio	Document	A Whisper
+l-systemaudio	Button	General
+l-systemaudio	Button	History
+l-systemaudio	Button	System Audio
+l-systemaudio	Button	Models
+l-systemaudio	Button	Advanced
+l-systemaudio	Button	Post Process
+l-systemaudio	Button	Debug
+l-systemaudio	Button	About
+l-systemaudio	Hyperlink	adelredaly
+l-systemaudio	Button	Collapse
+l-systemaudio	Text	System Audio
+l-systemaudio	Text	00:00:00
+l-systemaudio	Button	Start recording
+l-systemaudio	Text	00:00:00
+l-systemaudio	Text	00:00:00
+l-systemaudio	Text	Shortcut
+l-systemaudio	Text	Record System Audio
+l-systemaudio	Button	More information
+l-systemaudio	Text	Ctrl + Alt + S
+l-systemaudio	Text	Post Process
+l-systemaudio	ComboBox	Post Process
+l-systemaudio	Button	New character
+l-systemaudio	Text	TRANSCRIPT
+l-systemaudio	Text	Record a take, or pick one below to read it here.
+l-systemaudio	Text	Ready
+l-systemaudio	Text	RECORDINGS
+l-systemaudio	Button	Choose a model
+l-systemaudio	Button	Check now
+l-systemaudio	Text	•
+l-systemaudio	Text	v
+l-systemaudio	Text	0.13.19
+l-systemaudio	Button	Minimize
+l-systemaudio	Button	Maximize
+l-systemaudio	Button	Close
+l-models	Pane	TAURI_DRAG_RESIZE_WINDOW
+l-models	Pane	A Whisper
+l-models	Pane	A Whisper - Web content
+l-models	Document	A Whisper
+l-models	Button	General
+l-models	Button	History
+l-models	Button	System Audio
+l-models	Button	Models
+l-models	Button	Advanced
+l-models	Button	Post Process
+l-models	Button	Debug
+l-models	Button	About
+l-models	Hyperlink	adelredaly
+l-models	Button	Collapse
+l-models	Text	Models
+l-models	Button	Change languages
+l-models	Edit	Search models
+l-models	Button	Live preview
+l-models	Button	Translates
+l-models	Text	On this computer
+l-models	Button	Rescan for models added to the models folder or Hugging Face cache outside the app
+l-models	Text	en
+l-models	Text	Speed
+l-models	Text	Size
+l-models	Button	How models are graded
+l-models	Group	Speech models
+l-models	Button	Open models folder
+l-models	Text	C:\Users\runneradmin\.cache\huggingface\hub
+l-models	Text	No model on this computer yet. Pick one below: it downloads, then it's used for transcription.
+l-models	Text	For your languages
+l-models	RadioButton	Parakeet Unified English 0.6B Recommended Live preview Q8_0 Best all-around choice for English dictation A− 697 MB
+l-models	Image	Live preview
+l-models	RadioButton	Qwen3-ASR 1.7B More accurate Q8_0 Top accuracy across languages. Best on Apple Silicon or a GPU A 2.0 GB
+l-models	RadioButton	Cohere Transcribe 2 Nano Q8_0 Fast, accurate dictation in 14 languages on any hardware A− 503 MB
+l-models	RadioButton	Parakeet TDT 0.6B v2 Q8_0 Excellent English only model, runs on any hardware A− 695 MB
+l-models	Button	Choose a model
+l-models	Button	Check now
+l-models	Text	•
+l-models	Text	v
+l-models	Text	0.13.19
+l-models	Button	Minimize
+l-models	Button	Maximize
+l-models	Button	Close
+l-advanced	Pane	TAURI_DRAG_RESIZE_WINDOW
+l-advanced	Pane	A Whisper
+l-advanced	Pane	A Whisper - Web content
+l-advanced	Document	A Whisper
+l-advanced	Button	General
+l-advanced	Button	History
+l-advanced	Button	System Audio
+l-advanced	Button	Models
+l-advanced	Button	Advanced
+l-advanced	Button	Post Process
+l-advanced	Button	Debug
+l-advanced	Button	About
+l-advanced	Hyperlink	adelredaly
+l-advanced	Button	Collapse
+l-advanced	Text	Advanced
+l-advanced	Text	App
+l-advanced	Text	Start Hidden
+l-advanced	Button	More information
+l-advanced	Text	Launch on Startup
+l-advanced	Button	More information
+l-advanced	Text	Show Tray Icon
+l-advanced	Button	More information
+l-advanced	Text	Overlay
+l-advanced	Button	More information
+l-advanced	Button	Live
+l-advanced	Text	Overlay Position
+l-advanced	Button	More information
+l-advanced	Button	Bottom
+l-advanced	Text	Unload Model
+l-advanced	Button	More information
+l-advanced	Button	After 5 minutes
+l-advanced	Text	Experimental Features
+l-advanced	Button	More information
+l-advanced	CheckBox	Experimental Features
+l-advanced	Text	Output
+l-advanced	Text	Paste Method
+l-advanced	Button	More information
+l-advanced	Button	Clipboard (Ctrl+V)
+l-advanced	Text	Clipboard Handling
+l-advanced	Button	More information
+l-advanced	Button	Don't Modify Clipboard
+l-advanced	Text	Auto Submit
+l-advanced	Button	More information
+l-advanced	Button	Off
+l-advanced	Button	Choose a model
+l-advanced	Button	Check now
+l-advanced	Text	•
+l-advanced	Text	v
+l-advanced	Text	0.13.19
+l-advanced	Button	Minimize
+l-advanced	Button	Maximize
+l-advanced	Button	Close
+l-postprocess	Pane	TAURI_DRAG_RESIZE_WINDOW
+l-postprocess	Pane	A Whisper
+l-postprocess	Pane	A Whisper - Web content
+l-postprocess	Document	A Whisper
+l-postprocess	Button	General
+l-postprocess	Button	History
+l-postprocess	Button	System Audio
+l-postprocess	Button	Models
+l-postprocess	Button	Advanced
+l-postprocess	Button	Post Process
+l-postprocess	Button	Debug
+l-postprocess	Button	About
+l-postprocess	Hyperlink	adelredaly
+l-postprocess	Button	Collapse
+l-postprocess	Text	Post Process
+l-postprocess	Text	Hotkey
+l-postprocess	Text	Post-Processing Hotkey
+l-postprocess	Button	More information
+l-postprocess	Text	Ctrl + Shift + Space
+l-postprocess	Text	API
+l-postprocess	Text	Provider
+l-postprocess	Button	More information
+l-postprocess	Button	OpenAI
+l-postprocess	Group	New feature
+l-postprocess	Text	NEW
+l-postprocess	Text	PAID
+l-postprocess	Button	Get API key
+l-postprocess	Text	API Key
+l-postprocess	Button	More information
+l-postprocess	Edit	sk-...
+l-postprocess	Text	Model
+l-postprocess	Button	More information
+l-postprocess	Text	Type a model name
+l-postprocess	Text	Character
+l-postprocess	Text	Selected Character
+l-postprocess	Button	More information
+l-postprocess	Button	Select a character
+l-postprocess	Button	Create New Character
+l-postprocess	Text	Select a character above to view and edit its details.
+l-postprocess	Button	Choose a model
+l-postprocess	Button	Check now
+l-postprocess	Text	•
+l-postprocess	Text	v
+l-postprocess	Text	0.13.19
+l-postprocess	Button	Minimize
+l-postprocess	Button	Maximize
+l-postprocess	Button	Close
+l-debug	Pane	TAURI_DRAG_RESIZE_WINDOW
+l-debug	Pane	A Whisper
+l-debug	Pane	A Whisper - Web content
+l-debug	Document	A Whisper
+l-debug	Button	General
+l-debug	Button	History
+l-debug	Button	System Audio
+l-debug	Button	Models
+l-debug	Button	Advanced
+l-debug	Button	Post Process
+l-debug	Button	Debug
+l-debug	Button	About
+l-debug	Hyperlink	adelredaly
+l-debug	Button	Collapse
+l-debug	Text	Debug
+l-debug	Text	Log Level
+l-debug	Button	More information
+l-debug	Button	Debug
+l-debug	Text	Preview What's New
+l-debug	Button	More information
+l-debug	Button	Preview
+l-debug	Text	Preview Onboarding
+l-debug	Button	More information
+l-debug	Button	Choose a screen
+l-debug	Text	Run Onboarding
+l-debug	Button	More information
+l-debug	Button	Start
+l-debug	Text	Model Migration
+l-debug	Button	More information
+l-debug	Button	Open
+l-debug	Text	Check automatically
+l-debug	Button	More information
+l-debug	Text	Sound Theme
+l-debug	Button	More information
+l-debug	Button	Marimba
+l-debug	Button	Preview sound theme (plays start then stop)
+l-debug	Text	Word Correction Threshold
+l-debug	Button	More information
+l-debug	Slider	Word Correction Threshold
+l-debug	Text	0.18
+l-debug	Text	Paste Delay (Before)
+l-debug	Button	More information
+l-debug	Slider	Paste Delay (Before)
+l-debug	Text	60ms
+l-debug	Text	Paste Delay (After)
+l-debug	Button	More information
+l-debug	Slider	Paste Delay (After)
+l-debug	Text	60ms
+l-debug	Text	Reliable Paste (Beta)
+l-debug	Button	More information
+l-debug	Text	Hold Threshold
+l-debug	Button	More information
+l-debug	Slider	Hold Threshold
+l-debug	Text	300ms
+l-debug	Button	Choose a model
+l-debug	Button	Check now
+l-debug	Text	•
+l-debug	Text	v
+l-debug	Text	0.13.19
+l-debug	Button	Minimize
+l-debug	Button	Maximize
+l-debug	Button	Close
+l-about	Pane	TAURI_DRAG_RESIZE_WINDOW
+l-about	Pane	A Whisper
+l-about	Pane	A Whisper - Web content
+l-about	Document	A Whisper
+l-about	Button	General
+l-about	Button	History
+l-about	Button	System Audio
+l-about	Button	Models
+l-about	Button	Advanced
+l-about	Button	Post Process
+l-about	Button	Debug
+l-about	Button	About
+l-about	Hyperlink	adelredaly
+l-about	Button	Collapse
+l-about	Text	About
+l-about	Text	Updates
+l-about	Text	Version
+l-about	Button	More information
+l-about	Text	v
+l-about	Text	0.13.19
+l-about	Text	Check for updates
+l-about	Button	More information
+l-about	Button	Check now
+l-about	Text	Check automatically
+l-about	Button	More information
+l-about	CheckBox	Check automatically
+l-about	Text	Appearance
+l-about	Text	Application Language
+l-about	Button	More information
+l-about	Button	English (English)
+l-about	Text	Application Theme
+l-about	Button	More information
+l-about	Button	Light
+l-about	Text	Window layout
+l-about	Button	More information
+l-about	Button	Rail
+l-about	Button	More details
+l-about	Button	Choose a model
+l-about	Button	Check now
+l-about	Text	•
+l-about	Text	v
+l-about	Text	0.13.19
+l-about	Button	Minimize
+l-about	Button	Maximize
+l-about	Button	Close
