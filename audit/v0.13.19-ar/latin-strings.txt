@@ -1,0 +1,49 @@
+r-general	TAURI_DRAG_RESIZE_WINDOW
+r-general	More information
+r-general	Default
+r-general	Minimize
+r-general	Maximize
+r-general	Close
+r-history	TAURI_DRAG_RESIZE_WINDOW
+r-history	Minimize
+r-history	Maximize
+r-history	Close
+r-systemaudio	TAURI_DRAG_RESIZE_WINDOW
+r-systemaudio	Record System Audio
+r-systemaudio	More information
+r-systemaudio	Minimize
+r-systemaudio	Maximize
+r-systemaudio	Close
+r-models	TAURI_DRAG_RESIZE_WINDOW
+r-models	ar
+r-models	en
+r-models	Minimize
+r-models	Maximize
+r-models	Close
+r-advanced	TAURI_DRAG_RESIZE_WINDOW
+r-advanced	More information
+r-advanced	Minimize
+r-advanced	Maximize
+r-advanced	Close
+r-postprocess	TAURI_DRAG_RESIZE_WINDOW
+r-postprocess	More information
+r-postprocess	API
+r-postprocess	احصل على مفتاح API
+r-postprocess	مفتاح API
+r-postprocess	sk-...
+r-postprocess	Minimize
+r-postprocess	Maximize
+r-postprocess	Close
+r-debug	TAURI_DRAG_RESIZE_WINDOW
+r-debug	More information
+r-debug	Debug
+r-debug	Preview sound theme (plays start then stop)
+r-debug	Minimize
+r-debug	Maximize
+r-debug	Close
+r-about	TAURI_DRAG_RESIZE_WINDOW
+r-about	More information
+r-about	العربية (Arabic)
+r-about	Minimize
+r-about	Maximize
+r-about	Close
