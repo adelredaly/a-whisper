@@ -98,18 +98,17 @@ jobs:
           retention-days: 30
 
 
-      # Downloads a model the way a user does and transcribes a real Arabic
-      # recording with it, beside the base model on the same file, so the two
-      # transcripts can be compared. Off unless the run asks for it.
+      # Downloads each model the way a user does, transcribes a real Arabic
+      # recording three times with it and checks the text, so the two
+      # transcripts can be compared on one machine and one clip. Runs for a
+      # proof run, a publish, and a tag: nothing reaches the feed without it.
       - name: Arabic model proof (dialect model vs whisper-large-v3)
-        if: inputs.model_proof == 'true'
+        if: inputs.model_proof == 'true' || inputs.publish == 'true' || startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $exe = Join-Path $env:LOCALAPPDATA 'A Whisper\a-whisper.exe'
-          $sample = Join-Path $env:BUILD_DIR 'scripts\model-proof\ar-sample.wav'
           if (-not (Test-Path $exe)) { throw "the app is not installed at $exe" }
-          if (-not (Test-Path $sample)) { throw "no Arabic sample at $sample" }
           $new = 'adelredaly/a-whisper-updates/whisper-large-v3-arabic-dialectal-v2-Q4_0.gguf'
           $old = 'handy-computer/whisper-large-v3-gguf/whisper-large-v3-Q8_0.gguf'
 
@@ -117,13 +116,30 @@ jobs:
           & $exe --list-models --json
           if ($LASTEXITCODE -ne 0) { throw "--list-models exited $LASTEXITCODE" }
 
-          Write-Host "=== dialect model: download and transcribe"
-          & $exe --download-model $new --transcribe-file $sample --model $new --json --no-tray
-          if ($LASTEXITCODE -ne 0) { throw "the dialect model run exited $LASTEXITCODE" }
+          Write-Host '=== how long the app binary takes to start'
+          $starts = @()
+          foreach ($i in 1..3) {
+            $sw = [System.Diagnostics.Stopwatch]::StartNew()
+            & $exe --list-models --json | Out-Null
+            $sw.Stop()
+            if ($LASTEXITCODE -ne 0) { throw "--list-models exited $LASTEXITCODE" }
+            $starts += [math]::Round($sw.Elapsed.TotalMilliseconds, 0)
+          }
+          $median = ($starts | Sort-Object)[1]
+          Write-Host "startup_ms: $median (runs: $($starts -join ', '))"
 
-          Write-Host "=== whisper-large-v3: download and transcribe"
-          & $exe --download-model $old --transcribe-file $sample --model $old --json --no-tray
-          if ($LASTEXITCODE -ne 0) { throw "the base model run exited $LASTEXITCODE" }
+          $out = Join-Path $env:BUILD_DIR 'model-proof'
+          pwsh -NoProfile -File "$env:BUILD_DIR\scripts\model-proof.ps1" -Exe $exe -Models "$new,$old" -Languages ar -Out $out
+          if ($LASTEXITCODE -ne 0) { throw "model proof exited $LASTEXITCODE" }
+
+      - name: Upload the model proof
+        if: always() && (inputs.model_proof == 'true' || inputs.publish == 'true' || startsWith(github.ref, 'refs/tags/v'))
+        uses: actions/upload-artifact@v7
+        with:
+          name: model-proof
+          path: ${{ env.BUILD_DIR }}/model-proof/*
+          if-no-files-found: warn
+          retention-days: 30
 
       - name: Visual audit (every screen and state)
         if: always()
