@@ -1,0 +1,109 @@
+# Runs the visual audit against an already published build, in one mode, and
+# publishes the photographs to the public visual-audit branch. Nothing is built
+# and nothing is released: this only photographs a version that already exists,
+# so a new script or a new mode can be tried without spending a full build.
+name: Visual audit run
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Published version to install'
+        required: false
+        default: '0.13.17'
+      mode:
+        description: 'Audit mode'
+        required: false
+        default: 'light'
+      out:
+        description: 'Folder on the visual-audit branch (empty = audit/v<version>-<mode>)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install the published build
+        shell: pwsh
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $url = "https://github.com/adelredaly/a-whisper-updates/releases/download/v$env:VERSION/A-Whisper_$($env:VERSION)_x64-setup.exe"
+          $exe = Join-Path $env:RUNNER_TEMP "A-Whisper_$($env:VERSION)_x64-setup.exe"
+          Write-Host "downloading $url"
+          Invoke-WebRequest -Uri $url -OutFile $exe
+          $p = Start-Process -FilePath $exe -ArgumentList '/S' -PassThru -Wait
+          Write-Host "installer exit code: $($p.ExitCode)"
+          if ($p.ExitCode -ne 0) { throw "the installer exited with $($p.ExitCode)" }
+          "INSTALLER=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Photograph every screen and state
+        shell: pwsh
+        env:
+          VERSION: ${{ inputs.version }}
+          MODE: ${{ inputs.mode }}
+          OUT: ${{ inputs.out }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = if ($env:OUT) { $env:OUT } else { "audit/v$($env:VERSION)-$($env:MODE)" }
+          "AUDIT_OUT=$out" | Out-File -FilePath $env:GITHUB_ENV -Append
+          pwsh -NoProfile -File scripts/visual-audit.ps1 -Installer $env:INSTALLER -Out $out -Mode $env:MODE
+
+      - name: Keep the photographs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-audit-${{ inputs.mode }}
+          path: ${{ env.AUDIT_OUT }}
+          if-no-files-found: warn
+
+      - name: Publish them to the visual-audit branch
+        if: always()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $env:AUDIT_OUT -or -not (Test-Path $env:AUDIT_OUT)) { Write-Host 'no photographs'; exit 0 }
+          $url = "https://x-access-token:$env:GH_TOKEN@github.com/$env:GITHUB_REPOSITORY.git"
+          $work = Join-Path $env:RUNNER_TEMP 'va-branch'
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git clone --depth 1 --branch visual-audit $url $work 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            New-Item -ItemType Directory -Force -Path $work | Out-Null
+            Push-Location $work
+            git init -q
+            git checkout -q -b visual-audit
+            git remote add origin $url
+            Pop-Location
+          }
+          $dest = Join-Path $work $env:AUDIT_OUT
+          New-Item -ItemType Directory -Force -Path $dest | Out-Null
+          Copy-Item "$($env:AUDIT_OUT)/*" $dest -Recurse -Force
+          Push-Location $work
+          git add -A
+          git commit -q -m "visual audit: $env:AUDIT_OUT"
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host 'nothing new to commit'
+          } else {
+            # Three modes can run at once; the loser of the race rebases and
+            # pushes again instead of failing the run.
+            for ($i = 1; $i -le 4; $i++) {
+              git push origin visual-audit
+              if ($LASTEXITCODE -eq 0) { break }
+              Write-Host "push attempt $i failed; rebasing on the branch"
+              git pull --rebase origin visual-audit
+            }
+            if ($LASTEXITCODE -ne 0) { throw 'could not push the photographs' }
+          }
+          Pop-Location
+          Write-Host "photographs: https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/visual-audit/$env:AUDIT_OUT/"
