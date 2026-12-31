@@ -1,0 +1,47 @@
+A Whisper visual audit
+version: 0.13.19
+exe: C:\Users\runneradmin\AppData\Local\A Whisper\a-whisper.exe
+window: 0 x 0
+taken: 2026-12-31T04:42:59.7344252+00:00
+
+photographs:
+  a-general.png  28.6 KB
+  a-general-bottom.png  31.3 KB
+  a-history.png  17.6 KB
+  a-history-bottom.png  17.6 KB
+  a-systemaudio.png  31.5 KB
+  a-systemaudio-bottom.png  27.5 KB
+  a-models.png  37.9 KB
+  a-models-bottom.png  35.4 KB
+  a-models-legend.png  43.2 KB
+  a-advanced.png  35.8 KB
+  a-advanced-bottom.png  32.1 KB
+  a-about.png  26.2 KB
+  a-about-bottom.png  26.2 KB
+  a-about-more-details.png  30.9 KB
+  a-about-more-details-bottom.png  34.8 KB
+  a-dropdown-open.png  32.3 KB
+  b-general.png  29.8 KB
+  b-general-bottom.png  32.4 KB
+  b-history.png  18.8 KB
+  b-history-bottom.png  18.8 KB
+  b-systemaudio.png  32.6 KB
+  b-systemaudio-bottom.png  28.6 KB
+  b-models.png  37.8 KB
+  b-models-bottom.png  37.7 KB
+  b-models-legend.png  43.5 KB
+  b-advanced.png  37 KB
+  b-advanced-bottom.png  37 KB
+  b-postprocess.png  34.8 KB
+  b-postprocess-bottom.png  32.8 KB
+  b-debug.png  38.4 KB
+  b-debug-bottom.png  29.3 KB
+  b-about.png  27.3 KB
+  b-about-bottom.png  27.3 KB
+  b-about-more-details.png  31.9 KB
+  b-about-more-details-bottom.png  35.9 KB
+  b-dropdown-open.png  33.3 KB
+
+notes:
+  collapse control not found by name
+  collapse control not found by name
