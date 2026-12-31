@@ -1,0 +1,37 @@
+A Whisper visual audit
+version: 0.13.20
+exe: C:\Users\runneradmin\AppData\Local\A Whisper\a-whisper.exe
+mode: light
+theme: light
+language: en
+window: 720 x 600 (client area)
+client origin: 0,0 (clicks and wheel placed from here)
+asked width: as remembered
+taken: 2026-12-31T05:49:16.4857489+00:00
+
+photographs:
+  l-general.png  30.3 KB
+  l-general-bottom.png  32.8 KB
+  l-history.png  19.3 KB
+  l-history-bottom.png  19.3 KB
+  l-systemaudio.png  27.9 KB
+  l-systemaudio-bottom.png  25.7 KB
+  l-models.png  37.1 KB
+  l-models-bottom.png  37.6 KB
+  l-models-legend.png  44.6 KB
+  l-advanced.png  37.7 KB
+  l-advanced-bottom.png  37.1 KB
+  l-postprocess.png  35.8 KB
+  l-postprocess-bottom.png  33.2 KB
+  l-debug.png  37.8 KB
+  l-debug-bottom.png  29.8 KB
+  l-about.png  27.8 KB
+  l-about-bottom.png  27.8 KB
+  l-about-more-details.png  32.3 KB
+  l-about-more-details-bottom.png  36.2 KB
+  l-dropdown-open.png  34.5 KB
+  l-rail-collapsed.png  26.2 KB
+  l-rail-reopened.png  32.6 KB
+
+notes:
+  none
