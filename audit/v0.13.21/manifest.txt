@@ -7,7 +7,7 @@ language: en
 window: 720 x 600 (client area)
 client origin: 0,0 (clicks and wheel placed from here)
 asked width: as remembered
-taken: 2026-12-31T11:43:14.1955254+00:00
+taken: 2026-12-31T12:41:18.8339003+00:00
 
 photographs:
   a-general.png  28.6 KB
