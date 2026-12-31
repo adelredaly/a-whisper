@@ -110,8 +110,12 @@ jobs:
           $sample = Join-Path $env:BUILD_DIR 'scripts\model-proof\ar-sample.wav'
           if (-not (Test-Path $exe)) { throw "the app is not installed at $exe" }
           if (-not (Test-Path $sample)) { throw "no Arabic sample at $sample" }
-          $new = 'whisper-large-v3-arabic-dialectal-v2-Q4_0'
-          $old = 'whisper-large-v3'
+          $new = 'adelredaly/a-whisper-updates/whisper-large-v3-arabic-dialectal-v2-Q4_0.gguf'
+          $old = 'handy-computer/whisper-large-v3-gguf/whisper-large-v3-Q8_0.gguf'
+
+          Write-Host '=== model ids this build knows'
+          & $exe --list-models --json
+          if ($LASTEXITCODE -ne 0) { throw "--list-models exited $LASTEXITCODE" }
 
           Write-Host "=== dialect model: download and transcribe"
           & $exe --download-model $new --transcribe-file $sample --model $new --json --no-tray
