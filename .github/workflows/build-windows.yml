@@ -138,7 +138,7 @@ jobs:
           Write-Host "startup_ms: $median (runs: $($starts -join ', '))"
 
           $out = Join-Path $env:BUILD_DIR 'model-proof'
-          pwsh -NoProfile -File "$env:BUILD_DIR\scripts\model-proof.ps1" -Exe $exe -Models "$new,$old" -Languages ar -Out $out
+          pwsh -NoProfile -File "$env:BUILD_DIR\scripts\model-proof.ps1" -Exe $exe -Models "$new,$old" -Languages ar -CompareTo $old -MaxSlowdown 0.15 -Out $out
           if ($LASTEXITCODE -ne 0) { throw "model proof exited $LASTEXITCODE" }
 
       - name: Upload the model proof
@@ -158,11 +158,17 @@ jobs:
         if: always()
         shell: pwsh
         run: |
-          foreach ($f in @('whisper-large-v3-arabic-dialectal-v2-Q4_0.gguf', 'whisper-large-v3-arabic-dialectal-v2-Q8_0.gguf')) {
+          foreach ($f in @('whisper-large-v3-arabic-dialectal-v2-Q4_0.gguf', 'whisper-large-v3-arabic-dialectal-v2-Q8_0.gguf', 'whisper-large-v3-Q8_0.gguf')) {
             foreach ($d in @("$env:APPDATA\com.awhisper.app\models", "$env:LOCALAPPDATA\com.awhisper.app\models")) {
               $p = Join-Path $d $f
               if (Test-Path $p) { Remove-Item $p -Force; Write-Host "removed $p" }
             }
+          }
+          # whisper-large-v3 is a Hugging Face download, so it lands in the
+          # shared cache rather than the models folder.
+          foreach ($root in @("$env:USERPROFILE\.cache\huggingface\hub", "$env:LOCALAPPDATA\huggingface\hub")) {
+            $repo = Join-Path $root 'models--handy-computer--whisper-large-v3-gguf'
+            if (Test-Path $repo) { Remove-Item $repo -Recurse -Force; Write-Host "removed $repo" }
           }
 
       - name: Visual audit (every screen and state)

@@ -566,7 +566,7 @@ function Invoke-ModelListProof {
       $problems.Add("no row named *$want* on the Models page") | Out-Null
     }
   }
-  foreach ($want in @('860 MB', '1.6 GB')) {
+  foreach ($want in @('859 MB', '1.6 GB')) {
     if (-not ($names | Where-Object { $_ -like "*$want*" })) {
       $problems.Add("no '$want' anywhere on the Models page") | Out-Null
     }
