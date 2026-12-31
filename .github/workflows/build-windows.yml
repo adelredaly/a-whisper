@@ -20,6 +20,9 @@ on:
   push:
     tags: ["v*"]
 
+permissions:
+  contents: write
+
 env:
   SOURCE_ZIP: a-whisper-src.zip
   CARGO_TARGET_DIR: ${{ github.workspace }}/target
@@ -99,3 +102,99 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Visual audit (every screen and state)
+        if: always()
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem target/release/bundle/nsis/*setup*.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $setup) { Write-Host 'no installer was built; skipping the visual audit'; exit 0 }
+          pwsh -NoProfile -File "$env:BUILD_DIR\scripts\visual-audit.ps1" -Installer $setup.FullName -Out visual-audit
+
+      - name: Keep the audit photographs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-audit
+          path: visual-audit
+          if-no-files-found: warn
+
+      - name: Publish the audit photographs to the visual-audit branch
+        if: always()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not (Test-Path 'visual-audit')) { Write-Host 'no audit photographs'; exit 0 }
+          $v = (Get-Content "$env:BUILD_DIR\src-tauri\tauri.conf.json" -Raw | ConvertFrom-Json).version
+          $url = "https://x-access-token:$env:GH_TOKEN@github.com/$env:GITHUB_REPOSITORY.git"
+          $work = Join-Path $env:RUNNER_TEMP 'va-branch'
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git clone --depth 1 --branch visual-audit $url $work 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            New-Item -ItemType Directory -Force -Path $work | Out-Null
+            Push-Location $work
+            git init -q
+            git checkout -q -b visual-audit
+            git remote add origin $url
+            Pop-Location
+          }
+          $dest = Join-Path $work "audit/v$v"
+          New-Item -ItemType Directory -Force -Path $dest | Out-Null
+          Copy-Item 'visual-audit/*' $dest -Recurse -Force
+          Push-Location $work
+          git add -A
+          git commit -q -m "visual audit for $v"
+          if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' } else { git push origin visual-audit }
+          Pop-Location
+          Write-Host "photographs: https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/visual-audit/audit/v$v/"
+
+      # The app asks the Pages feed first, so the release alone is not enough:
+      # a stale latest.json on gh-pages makes installed copies think they are up
+      # to date. This keeps both feeds on the same version and keeps the
+      # download on Pages, which is much faster from Egypt than a release asset.
+      - name: Update the Pages feed (gh-pages)
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.publish == 'true'
+        continue-on-error: true
+        shell: pwsh
+        env:
+          UPDATES_TOKEN: ${{ secrets.UPDATES_TOKEN }}
+          FEED_REPO: adelredaly/a-whisper-updates
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $env:UPDATES_TOKEN) { throw 'UPDATES_TOKEN is not set' }
+          $conf = Get-Content "$env:BUILD_DIR\src-tauri\tauri.conf.json" -Raw | ConvertFrom-Json
+          $version = $conf.version
+          $setup = Get-ChildItem "$env:CARGO_TARGET_DIR/release/bundle/nsis/*setup*.exe" | Select-Object -First 1
+          if (-not $setup) { throw 'no installer to put on the feed' }
+          $sigFile = Get-ChildItem "$env:CARGO_TARGET_DIR/release/bundle/nsis/*.sig" | Where-Object { $_.Name -eq "$($setup.Name).sig" } | Select-Object -First 1
+          if (-not $sigFile) { throw 'no signature for the installer' }
+          $assetName = "A-Whisper_${version}_x64-setup.exe"
+          $notesPath = Join-Path $env:BUILD_DIR 'RELEASE-NOTES.md'
+          $notes = if (Test-Path $notesPath) { (Get-Content $notesPath -Raw).Trim() } else { "A Whisper $version" }
+          $manifest = [ordered]@{
+            version   = $version
+            notes     = $notes
+            pub_date  = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
+            platforms = [ordered]@{
+              'windows-x86_64' = [ordered]@{
+                signature = (Get-Content $sigFile.FullName -Raw).Trim()
+                url       = "https://adelredaly.github.io/a-whisper-updates/$assetName"
+              }
+            }
+          }
+          $url = "https://x-access-token:$env:UPDATES_TOKEN@github.com/$env:FEED_REPO.git"
+          $work = Join-Path $env:RUNNER_TEMP 'pages-feed'
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git clone --depth 1 --branch gh-pages $url $work
+          Copy-Item $setup.FullName (Join-Path $work $assetName) -Force
+          $manifest | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $work 'latest.json') -Encoding utf8
+          Push-Location $work
+          git add -A
+          git commit -q -m "$version"
+          git push origin gh-pages
+          Pop-Location
+          Write-Host "Pages feed now serves $version"

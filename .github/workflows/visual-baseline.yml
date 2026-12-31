@@ -1,0 +1,80 @@
+# Photographs a published version exactly the way a user has it, so the audit of
+# a new build can be compared against the version it replaces. Nothing is built,
+# nothing is published; the only output is the photographs on the visual-audit
+# branch under baseline/.
+name: Visual audit baseline
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Published version to install as the baseline'
+        required: false
+        default: '0.13.14'
+
+permissions:
+  contents: write
+
+jobs:
+  baseline:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install the published build
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $v = '${{ inputs.version }}'
+          $url = "https://github.com/adelredaly/a-whisper-updates/releases/download/v$v/A-Whisper_${v}_x64-setup.exe"
+          $exe = Join-Path $env:RUNNER_TEMP "A-Whisper_${v}_x64-setup.exe"
+          Write-Host "downloading $url"
+          Invoke-WebRequest -Uri $url -OutFile $exe
+          $p = Start-Process -FilePath $exe -ArgumentList '/S' -PassThru -Wait
+          Write-Host "installer exit code: $($p.ExitCode)"
+          if ($p.ExitCode -ne 0) { throw "the installer exited with $($p.ExitCode)" }
+
+      - name: Photograph every screen
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/visual-audit.ps1 -Out baseline
+
+      - name: Keep the photographs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-baseline
+          path: baseline
+          if-no-files-found: warn
+
+      - name: Publish them to the visual-audit branch
+        if: always()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not (Test-Path 'baseline')) { Write-Host 'no photographs'; exit 0 }
+          $v = '${{ inputs.version }}'
+          $url = "https://x-access-token:$env:GH_TOKEN@github.com/$env:GITHUB_REPOSITORY.git"
+          $work = Join-Path $env:RUNNER_TEMP 'va-branch'
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git clone --depth 1 --branch visual-audit $url $work 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            New-Item -ItemType Directory -Force -Path $work | Out-Null
+            Push-Location $work
+            git init -q
+            git checkout -q -b visual-audit
+            git remote add origin $url
+            Pop-Location
+          }
+          $dest = Join-Path $work "baseline/v$v"
+          New-Item -ItemType Directory -Force -Path $dest | Out-Null
+          Copy-Item 'baseline/*' $dest -Recurse -Force
+          Push-Location $work
+          git add -A
+          git commit -q -m "visual baseline for $v"
+          if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' } else { git push origin visual-audit }
+          Pop-Location
+          Write-Host "photographs: https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/visual-audit/baseline/v$v/"
