@@ -67,7 +67,10 @@ param(
   [string]$Theme = '',
   [string]$Language = '',
   [int]$Width = 0,
-  [int]$SettleMs = 1100
+  [int]$SettleMs = 1100,
+  # Only the two Arabic dialect rows: does the Models page offer them, does the
+  # search find them, and does downloading one leave the other alone.
+  [switch]$ModelProofOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -500,10 +503,167 @@ if ($Width -gt 0) {
   }
 }
 
+# ---- the two dialect rows, on the Models page -------------------------------
+# A screenshot alone cannot say whether a row is offered; these assertions can.
+# They run on the installed build, in English, with Arabic as the only language.
+function Get-Names {
+  $root = [System.Windows.Automation.AutomationElement]::FromHandle($script:Handle)
+  $all = $root.FindAll(
+    [System.Windows.Automation.TreeScope]::Descendants,
+    [System.Windows.Automation.Condition]::TrueCondition)
+  $names = New-Object System.Collections.Generic.List[string]
+  for ($i = 0; $i -lt $all.Count; $i++) {
+    $n = $all[$i].Current.Name
+    if ($n) { $names.Add($n) | Out-Null }
+  }
+  return ,$names
+}
+
+function Find-Edit {
+  $root = [System.Windows.Automation.AutomationElement]::FromHandle($script:Handle)
+  $cond = New-Object System.Windows.Automation.PropertyCondition(
+    [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+    [System.Windows.Automation.ControlType]::Edit)
+  $edits = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)
+  for ($i = 0; $i -lt $edits.Count; $i++) {
+    $b = $edits[$i].Current.BoundingRectangle
+    if ($b.Width -ge 80 -and $b.Height -ge 10) { return $edits[$i] }
+  }
+  return $null
+}
+
+function Get-ModelRows {
+  $out = & $ExePath --list-models --json 2>$null
+  $text = ($out -join "`n")
+  $start = $text.IndexOf('[')
+  if ($start -lt 0) { return $null }
+  try { return ($text.Substring($start) | ConvertFrom-Json) } catch { return $null }
+}
+
+function Invoke-ModelListProof {
+  $problems = New-Object System.Collections.Generic.List[string]
+  $q4 = 'whisper-large-v3-arabic-dialectal-v2-Q4_0.gguf'
+  $q8 = 'whisper-large-v3-arabic-dialectal-v2-Q8_0.gguf'
+
+  Set-Store @{
+    onboarding_completed        = $true
+    show_whats_new_on_update    = $false
+    whats_new_last_seen_version = "$version"
+    layout                      = 'rail'
+    theme                       = $Theme
+    app_language                = $Language
+    spoken_languages            = @('ar')
+  }
+  Start-App
+  if (-not (Click-NamedAny @('Models', 'النماذج'))) {
+    Click-Rel 100 ($RAIL_TOP + $RAIL_PITCH * 3)
+  }
+  Start-Sleep -Milliseconds 900
+  Shot 'models-page'
+  $names = Get-Names
+  foreach ($want in @('(Q4_0)', '(Q8_0)')) {
+    if (-not ($names | Where-Object { $_ -like "*$want*" })) {
+      $problems.Add("no row named *$want* on the Models page") | Out-Null
+    }
+  }
+  foreach ($want in @('860 MB', '1.6 GB')) {
+    if (-not ($names | Where-Object { $_ -like "*$want*" })) {
+      $problems.Add("no '$want' anywhere on the Models page") | Out-Null
+    }
+  }
+
+  # The search: both rows, in the curated group, and nothing under Untested.
+  $edit = Find-Edit
+  if (-not $edit) {
+    $problems.Add('no search box in the accessibility tree') | Out-Null
+  } else {
+    $b = $edit.Current.BoundingRectangle
+    [VA]::Click([int]($b.X + $b.Width / 2), [int]($b.Y + $b.Height / 2))
+    Start-Sleep -Milliseconds 400
+    [System.Windows.Forms.SendKeys]::SendWait('dialectal')
+    Start-Sleep -Milliseconds 1200
+    Shot 'models-dialectal-search'
+    $found = Get-Names
+    $rows = @($found | Where-Object { $_ -like '*Arabic Dialectal v2*' })
+    if ($rows.Count -lt 2) {
+      $problems.Add("the search 'dialectal' shows $($rows.Count) dialect row(s), not 2") | Out-Null
+    }
+    if (-not ($found | Where-Object { $_ -like '*For your languages*' })) {
+      $problems.Add('the dialect rows are not under "For your languages" (curated)') | Out-Null
+    }
+    if ($found | Where-Object { $_ -eq 'Untested' }) {
+      $problems.Add('the dialect rows landed under "Untested"') | Out-Null
+    }
+    $found | Set-Content (Join-Path $Out 'models-search-names.txt') -Encoding UTF8
+
+    # Download the smaller one, and only it.
+    $row = $null
+    $root = [System.Windows.Automation.AutomationElement]::FromHandle($script:Handle)
+    $all = $root.FindAll(
+      [System.Windows.Automation.TreeScope]::Descendants,
+      [System.Windows.Automation.Condition]::TrueCondition)
+    for ($i = 0; $i -lt $all.Count; $i++) {
+      if ($all[$i].Current.Name -like '*Arabic Dialectal v2 (Q4_0)*') { $row = $all[$i]; break }
+    }
+    if (-not $row) {
+      $problems.Add('the Q4_0 row could not be clicked') | Out-Null
+    } else {
+      $rb = $row.Current.BoundingRectangle
+      [VA]::Click([int]($rb.X + 40), [int]($rb.Y + $rb.Height / 2))
+      Start-Sleep -Milliseconds 2500
+      Shot 'models-q4-downloading'
+      $done = $false
+      foreach ($dir in @("$env:APPDATA\com.awhisper.app\models", "$env:LOCALAPPDATA\com.awhisper.app\models")) {
+        $file = Join-Path $dir $q4
+        $deadline = (Get-Date).AddSeconds(900)
+        while ((Get-Date) -lt $deadline) {
+          if ((Test-Path $file) -and ((Get-Item $file).Length -eq 901544160)) { $done = $true; break }
+          Start-Sleep -Seconds 5
+        }
+        if ($done) { Write-Host "  Q4_0 on disk: $file" ; break }
+      }
+      if (-not $done) {
+        $problems.Add('Q4_0 never finished downloading (901,544,160 bytes)') | Out-Null
+      }
+      Shot 'models-q4-downloaded'
+    }
+  }
+
+  Stop-App
+  $models = Get-ModelRows
+  if (-not $models) {
+    $problems.Add('--list-models --json gave nothing after the download') | Out-Null
+  } else {
+    $models | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $Out 'models-after-download.json') -Encoding UTF8
+    $r4 = $models | Where-Object { $_.id -like "*$q4" }
+    $r8 = $models | Where-Object { $_.id -like "*$q8" }
+    if (-not $r4 -or -not $r8) {
+      $problems.Add('the two dialect models are not both in --list-models') | Out-Null
+    } else {
+      if (-not $r4.is_downloaded) { $problems.Add('Q4_0 is not downloaded after the proof download') | Out-Null }
+      if ($r8.is_downloaded) { $problems.Add('Q8_0 reads as downloaded, but only Q4_0 was') | Out-Null }
+      Write-Host "  Q4_0 downloaded=$($r4.is_downloaded)  Q8_0 downloaded=$($r8.is_downloaded)"
+    }
+  }
+
+  if ($problems.Count -gt 0) {
+    foreach ($p in $problems) { Write-Host "  FAIL: $p" -ForegroundColor Red }
+    throw "the Models page proof failed: $($problems.Count) problem(s)"
+  }
+  Write-Host '  the two dialect rows are offered, searchable, curated, and download one at a time'
+}
+
 # One launch with the app's own defaults, only so it writes its store.
 Write-Step 'Warm launch (so the app writes its settings store)'
 Start-App
 Stop-App
+
+if ($ModelProofOnly) {
+  Write-Step 'The two dialect rows on the Models page'
+  Invoke-ModelListProof
+  Write-Host "  photographs and dumps in $Out"
+  exit 0
+}
 
 # The rail, in the order the app draws it. Each row is 34px tall with a 2px
 # gap, and the first one starts 58px down, so row i sits at 75 + 36i. The row
@@ -547,6 +707,7 @@ function Invoke-Pass([string]$prefix, [bool]$postProcess, [bool]$debug, [bool]$e
     layout                      = 'rail'
     theme                       = $Theme
     app_language                = $Language
+    spoken_languages            = @($Language)
   }
   Start-App
   $visible = Get-VisibleRail $postProcess $debug

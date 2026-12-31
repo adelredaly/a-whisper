@@ -98,6 +98,15 @@ jobs:
           retention-days: 30
 
 
+      - name: The two dialect rows, on the Models page
+        if: inputs.model_proof == 'true' || inputs.publish == 'true' || startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = Join-Path $env:LOCALAPPDATA 'A Whisper\a-whisper.exe'
+          pwsh -NoProfile -File "$env:BUILD_DIR\scripts\visual-audit.ps1" -ExePath $exe -Out (Join-Path $env:BUILD_DIR 'model-list-proof') -ModelProofOnly
+          if ($LASTEXITCODE -ne 0) { throw "the Models page proof exited $LASTEXITCODE" }
+
       # Downloads each model the way a user does, transcribes a real Arabic
       # recording three times with it and checks the text, so the two
       # transcripts can be compared on one machine and one clip. Runs for a
@@ -137,9 +146,24 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: model-proof
-          path: ${{ env.BUILD_DIR }}/model-proof/*
+          path: |
+            ${{ env.BUILD_DIR }}/model-proof/*
+            ${{ env.BUILD_DIR }}/model-list-proof/*
           if-no-files-found: warn
           retention-days: 30
+
+      # The proof downloads stay out of the audit: its photographs are compared
+      # with the ones from earlier versions, where no model was on disk.
+      - name: Remove the proof downloads
+        if: always()
+        shell: pwsh
+        run: |
+          foreach ($f in @('whisper-large-v3-arabic-dialectal-v2-Q4_0.gguf', 'whisper-large-v3-arabic-dialectal-v2-Q8_0.gguf')) {
+            foreach ($d in @("$env:APPDATA\com.awhisper.app\models", "$env:LOCALAPPDATA\com.awhisper.app\models")) {
+              $p = Join-Path $d $f
+              if (Test-Path $p) { Remove-Item $p -Force; Write-Host "removed $p" }
+            }
+          }
 
       - name: Visual audit (every screen and state)
         if: always()
@@ -205,6 +229,24 @@ jobs:
 
       # A tag publishes the signed build to the public update feed, which is
       # what installed copies poll. Needs the UPDATES_TOKEN secret.
+      # Publishing without a proof is refused. The proof file is the record
+      # that both models downloaded and produced Arabic text on this build.
+      - name: Refuse to publish without a model proof
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.publish == 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $results = Join-Path $env:BUILD_DIR 'model-proof/results.json'
+          if (-not (Test-Path $results)) { throw 'refusing to publish: this run has no model proof' }
+          $rows = @(Get-Content $results -Raw | ConvertFrom-Json)
+          if ($rows.Count -lt 1) { throw 'refusing to publish: the model proof is empty' }
+          foreach ($r in $rows) {
+            if (-not $r.download_ok) { throw "refusing to publish: $($r.model) did not download" }
+            if (-not $r.ar_text) { throw "refusing to publish: $($r.model) produced no Arabic transcript" }
+            if ([double]$r.ar_script_share -lt 0.6) { throw "refusing to publish: $($r.model) transcript was not Arabic" }
+            Write-Host "$($r.model): arabic script share $($r.ar_script_share), $($r.ar_best_ms) ms, rtf $($r.ar_rtf), load $($r.ar_load_ms) ms, peak $($r.peakMB) MB"
+          }
+
       - name: Publish to the update feed
         if: startsWith(github.ref, 'refs/tags/v') || inputs.publish == 'true'
         shell: pwsh
