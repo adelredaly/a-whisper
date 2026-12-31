@@ -17,6 +17,10 @@ on:
         description: 'Also publish this build to the public update feed'
         required: false
         default: 'false'
+      model_proof:
+        description: 'Download the dialect model and transcribe an Arabic sample, beside whisper-large-v3'
+        required: false
+        default: 'false'
   push:
     tags: ["v*"]
 
@@ -92,6 +96,30 @@ jobs:
             ${{ env.BUILD_DIR }}/smoke/*.png
           if-no-files-found: error
           retention-days: 30
+
+
+      # Downloads a model the way a user does and transcribes a real Arabic
+      # recording with it, beside the base model on the same file, so the two
+      # transcripts can be compared. Off unless the run asks for it.
+      - name: Arabic model proof (dialect model vs whisper-large-v3)
+        if: inputs.model_proof == 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = Join-Path $env:LOCALAPPDATA 'A Whisper\a-whisper.exe'
+          $sample = Join-Path $env:BUILD_DIR 'scripts\model-proof\ar-sample.wav'
+          if (-not (Test-Path $exe)) { throw "the app is not installed at $exe" }
+          if (-not (Test-Path $sample)) { throw "no Arabic sample at $sample" }
+          $new = 'adelredaly/a-whisper-updates/whisper-large-v3-arabic-dialectal-v2-Q4_0.gguf'
+          $old = 'handy-computer/whisper-large-v3-gguf/whisper-large-v3-Q8_0.gguf'
+
+          Write-Host "=== dialect model: download and transcribe"
+          & $exe --download-model $new --transcribe-file $sample --model $new --json --no-tray
+          if ($LASTEXITCODE -ne 0) { throw "the dialect model run exited $LASTEXITCODE" }
+
+          Write-Host "=== whisper-large-v3: download and transcribe"
+          & $exe --download-model $old --transcribe-file $sample --model $old --json --no-tray
+          if ($LASTEXITCODE -ne 0) { throw "the base model run exited $LASTEXITCODE" }
 
       - name: Visual audit (every screen and state)
         if: always()
