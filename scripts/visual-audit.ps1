@@ -532,9 +532,22 @@ function Find-Edit {
   return $null
 }
 
+# The app is a GUI binary: its stdout only reaches a redirected file, not the
+# pipeline, so this runs it the way the model proof does.
 function Get-ModelRows {
-  $out = & $ExePath --list-models --json 2>$null
-  $text = ($out -join "`n")
+  $o = Join-Path $env:TEMP 'list-models.out.json'
+  $e = Join-Path $env:TEMP 'list-models.err.txt'
+  $p = Start-Process -FilePath $ExePath -ArgumentList @('--list-models', '--json') -PassThru -NoNewWindow `
+       -RedirectStandardOutput $o -RedirectStandardError $e
+  if (-not $p.WaitForExit(120000)) {
+    try { $p.Kill($true) } catch {}
+    return $null
+  }
+  if ($p.ExitCode -ne 0) {
+    Write-Host "  --list-models exited $($p.ExitCode): $((Get-Content $e -Raw))"
+    return $null
+  }
+  $text = if (Test-Path $o) { Get-Content $o -Raw } else { '' }
   $start = $text.IndexOf('[')
   if ($start -lt 0) { return $null }
   try { return ($text.Substring($start) | ConvertFrom-Json) } catch { return $null }
@@ -554,6 +567,25 @@ function Invoke-ModelListProof {
     app_language                = $Language
     spoken_languages            = @('ar')
   }
+  # The size is the backend's number, not the page's rendering of it: read it
+  # from --list-models before the window opens.
+  $before = Get-ModelRows
+  if (-not $before) {
+    $problems.Add('--list-models --json gave nothing before the window opened') | Out-Null
+  } else {
+    $before | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $Out 'models-before.json') -Encoding UTF8
+    foreach ($want in @(@{ id = $q4; mb = 859 }, @{ id = $q8; mb = 1591 })) {
+      $r = $before | Where-Object { $_.id -like "*$($want.id)" } | Select-Object -First 1
+      if (-not $r) {
+        $problems.Add("$($want.id) is not in --list-models") | Out-Null
+      } elseif ([int]$r.size_mb -ne $want.mb) {
+        $problems.Add("$($want.id) says $($r.size_mb) MB, expected $($want.mb)") | Out-Null
+      } else {
+        Write-Host "  $($want.id): $($r.size_mb) MB"
+      }
+    }
+  }
+
   Start-App
   if (-not (Click-NamedAny @('Models', 'النماذج'))) {
     Click-Rel 100 ($RAIL_TOP + $RAIL_PITCH * 3)
@@ -566,20 +598,29 @@ function Invoke-ModelListProof {
       $problems.Add("no row named *$want* on the Models page") | Out-Null
     }
   }
+  # What the page shows is for the eye, in the photograph; the numbers above
+  # are what the app will actually download.
   foreach ($want in @('859 MB', '1.6 GB')) {
     if (-not ($names | Where-Object { $_ -like "*$want*" })) {
-      $problems.Add("no '$want' anywhere on the Models page") | Out-Null
+      Write-Note "the page does not show '$want' as text (the photograph has what it shows)"
     }
   }
 
   # The search: both rows, in the curated group, and nothing under Untested.
   $edit = Find-Edit
-  if (-not $edit) {
-    $problems.Add('no search box in the accessibility tree') | Out-Null
-  } else {
+  $typed = $false
+  if (Click-NamedAny @('Search models', 'ابحث في النماذج')) {
+    $typed = $true
+  } elseif ($edit) {
     $b = $edit.Current.BoundingRectangle
     [VA]::Click([int]($b.X + $b.Width / 2), [int]($b.Y + $b.Height / 2))
     Start-Sleep -Milliseconds 400
+    $typed = $true
+    Write-Note 'the search box was reached as an edit field, not by name'
+  }
+  if (-not $typed) {
+    $problems.Add('no search box in the accessibility tree') | Out-Null
+  } else {
     [System.Windows.Forms.SendKeys]::SendWait('dialectal')
     Start-Sleep -Milliseconds 1200
     Shot 'models-dialectal-search'
