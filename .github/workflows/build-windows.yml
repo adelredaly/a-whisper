@@ -158,13 +158,19 @@ jobs:
           $setup = Get-ChildItem target/release/bundle/nsis/*setup*.exe -ErrorAction SilentlyContinue | Select-Object -First 1
           if (-not $setup) { Write-Host 'no installer was built; skipping the visual audit'; exit 0 }
           pwsh -NoProfile -File "$env:BUILD_DIR\scripts\visual-audit.ps1" -Installer $setup.FullName -Out visual-audit
+          # The Arabic sweep, right to left: the only pass that photographs the
+          # Models page's Egyptian block, which shows only when Arabic is one of
+          # the app's languages.
+          pwsh -NoProfile -File "$env:BUILD_DIR\scripts\visual-audit.ps1" -Installer $setup.FullName -Out visual-audit-ar -Mode ar
 
       - name: Keep the audit photographs
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: visual-audit
-          path: visual-audit
+          path: |
+            visual-audit
+            visual-audit-ar
           if-no-files-found: warn
 
       - name: Publish the audit photographs to the visual-audit branch
@@ -192,6 +198,11 @@ jobs:
           $dest = Join-Path $work "audit/v$v"
           New-Item -ItemType Directory -Force -Path $dest | Out-Null
           Copy-Item 'visual-audit/*' $dest -Recurse -Force
+          if (Test-Path 'visual-audit-ar') {
+            $destAr = Join-Path $work "audit/v$v-ar"
+            New-Item -ItemType Directory -Force -Path $destAr | Out-Null
+            Copy-Item 'visual-audit-ar/*' $destAr -Recurse -Force
+          }
           Push-Location $work
           git add -A
           git commit -q -m "visual audit for $v"
