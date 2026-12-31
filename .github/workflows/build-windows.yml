@@ -121,21 +121,32 @@ jobs:
           $new = 'adelredaly/a-whisper-updates/whisper-large-v3-arabic-dialectal-v2-Q4_0.gguf'
           $old = 'handy-computer/whisper-large-v3-gguf/whisper-large-v3-Q8_0.gguf'
 
-          Write-Host '=== model ids this build knows'
-          & $exe --list-models --json
-          if ($LASTEXITCODE -ne 0) { throw "--list-models exited $LASTEXITCODE" }
-
-          Write-Host '=== how long the app binary takes to start'
+          # Startup is the time until the window is on screen, not the time
+          # PowerShell takes to hand the process off: the app is a GUI binary,
+          # so its stdout never comes back down a pipe and the call returns
+          # immediately. Three launches, and the middle one is reported.
+          Write-Host '=== how long the app takes to show its window'
           $starts = @()
           foreach ($i in 1..3) {
             $sw = [System.Diagnostics.Stopwatch]::StartNew()
-            & $exe --list-models --json | Out-Null
+            $p = Start-Process -FilePath $exe -PassThru
+            $deadline = (Get-Date).AddSeconds(90)
+            while ((Get-Date) -lt $deadline) {
+              Start-Sleep -Milliseconds 100
+              $p.Refresh()
+              if ($p.MainWindowHandle -ne 0) { break }
+              if ($p.HasExited) { break }
+            }
             $sw.Stop()
-            if ($LASTEXITCODE -ne 0) { throw "--list-models exited $LASTEXITCODE" }
+            if ($p.HasExited -and $p.MainWindowHandle -eq 0) { throw "the app exited before it showed a window (exit $($p.ExitCode))" }
+            if ($p.MainWindowHandle -eq 0) { throw 'the app did not show a window within 90 s' }
             $starts += [math]::Round($sw.Elapsed.TotalMilliseconds, 0)
+            try { $p.CloseMainWindow() | Out-Null } catch {}
+            if (-not $p.WaitForExit(20000)) { try { $p.Kill($true) } catch {} }
+            Start-Sleep -Milliseconds 2000
           }
           $median = ($starts | Sort-Object)[1]
-          Write-Host "startup_ms: $median (runs: $($starts -join ', '))"
+          Write-Host "startup_ms: $median (window on screen, runs: $($starts -join ', '))"
 
           $out = Join-Path $env:BUILD_DIR 'model-proof'
           pwsh -NoProfile -File "$env:BUILD_DIR\scripts\model-proof.ps1" -Exe $exe -Models "$new,$old" -Languages ar -CompareTo $old -MaxSlowdown 0.15 -Out $out
