@@ -81,6 +81,80 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: pwsh -NoProfile -File "$env:BUILD_DIR\scripts\ci-windows.ps1"
 
+      - name: Upload the installer and the screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: a-whisper-windows-x64
+          path: |
+            target/release/bundle/nsis/*.exe
+            target/release/bundle/nsis/*.sig
+            ${{ env.BUILD_DIR }}/smoke/*.png
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Visual audit (every screen and state)
+        if: always()
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem target/release/bundle/nsis/*setup*.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $setup) { Write-Host 'no installer was built; skipping the visual audit'; exit 0 }
+          pwsh -NoProfile -File "$env:BUILD_DIR\scripts\visual-audit.ps1" -Installer $setup.FullName -Out visual-audit
+          # The Arabic sweep, right to left: the only pass that photographs the
+          # Models page's Egyptian block, which shows only when Arabic is one of
+          # the app's languages.
+          pwsh -NoProfile -File "$env:BUILD_DIR\scripts\visual-audit.ps1" -Installer $setup.FullName -Out visual-audit-ar -Mode ar
+
+      - name: Keep the audit photographs
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-audit
+          path: |
+            visual-audit
+            visual-audit-ar
+          if-no-files-found: warn
+
+      - name: Publish the audit photographs to the visual-audit branch
+        if: always()
+        continue-on-error: true
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not (Test-Path 'visual-audit')) { Write-Host 'no audit photographs'; exit 0 }
+          $v = (Get-Content "$env:BUILD_DIR\src-tauri\tauri.conf.json" -Raw | ConvertFrom-Json).version
+          $url = "https://x-access-token:$env:GH_TOKEN@github.com/$env:GITHUB_REPOSITORY.git"
+          $work = Join-Path $env:RUNNER_TEMP 'va-branch'
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git clone --depth 1 --branch visual-audit $url $work 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            New-Item -ItemType Directory -Force -Path $work | Out-Null
+            Push-Location $work
+            git init -q
+            git checkout -q -b visual-audit
+            git remote add origin $url
+            Pop-Location
+          }
+          $dest = Join-Path $work "audit/v$v"
+          New-Item -ItemType Directory -Force -Path $dest | Out-Null
+          Copy-Item 'visual-audit/*' $dest -Recurse -Force
+          if (Test-Path 'visual-audit-ar') {
+            $destAr = Join-Path $work "audit/v$v-ar"
+            New-Item -ItemType Directory -Force -Path $destAr | Out-Null
+            Copy-Item 'visual-audit-ar/*' $destAr -Recurse -Force
+          }
+          Push-Location $work
+          git add -A
+          git commit -q -m "visual audit for $v"
+          if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' } else { git push origin visual-audit }
+          Pop-Location
+          Write-Host "photographs: https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/visual-audit/audit/v$v/"
+
       # A tag publishes the signed build to the public update feed, which is
       # what installed copies poll. Needs the UPDATES_TOKEN secret.
       - name: Publish to the update feed
@@ -138,74 +212,3 @@ jobs:
           git push origin gh-pages
           Pop-Location
           Write-Host "Pages feed now serves $version"
-
-      - name: Upload the installer and the screenshots
-        uses: actions/upload-artifact@v7
-        with:
-          name: a-whisper-windows-x64
-          path: |
-            target/release/bundle/nsis/*.exe
-            target/release/bundle/nsis/*.sig
-            ${{ env.BUILD_DIR }}/smoke/*.png
-          if-no-files-found: error
-          retention-days: 30
-
-      - name: Visual audit (every screen and state)
-        if: always()
-        continue-on-error: true
-        shell: pwsh
-        run: |
-          $setup = Get-ChildItem target/release/bundle/nsis/*setup*.exe -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (-not $setup) { Write-Host 'no installer was built; skipping the visual audit'; exit 0 }
-          pwsh -NoProfile -File "$env:BUILD_DIR\scripts\visual-audit.ps1" -Installer $setup.FullName -Out visual-audit
-          # The Arabic sweep, right to left: the only pass that photographs the
-          # Models page's Egyptian block, which shows only when Arabic is one of
-          # the app's languages.
-          pwsh -NoProfile -File "$env:BUILD_DIR\scripts\visual-audit.ps1" -Installer $setup.FullName -Out visual-audit-ar -Mode ar
-
-      - name: Keep the audit photographs
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: visual-audit
-          path: |
-            visual-audit
-            visual-audit-ar
-          if-no-files-found: warn
-
-      - name: Publish the audit photographs to the visual-audit branch
-        if: always()
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          if (-not (Test-Path 'visual-audit')) { Write-Host 'no audit photographs'; exit 0 }
-          $v = (Get-Content "$env:BUILD_DIR\src-tauri\tauri.conf.json" -Raw | ConvertFrom-Json).version
-          $url = "https://x-access-token:$env:GH_TOKEN@github.com/$env:GITHUB_REPOSITORY.git"
-          $work = Join-Path $env:RUNNER_TEMP 'va-branch'
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git clone --depth 1 --branch visual-audit $url $work 2>$null
-          if ($LASTEXITCODE -ne 0) {
-            New-Item -ItemType Directory -Force -Path $work | Out-Null
-            Push-Location $work
-            git init -q
-            git checkout -q -b visual-audit
-            git remote add origin $url
-            Pop-Location
-          }
-          $dest = Join-Path $work "audit/v$v"
-          New-Item -ItemType Directory -Force -Path $dest | Out-Null
-          Copy-Item 'visual-audit/*' $dest -Recurse -Force
-          if (Test-Path 'visual-audit-ar') {
-            $destAr = Join-Path $work "audit/v$v-ar"
-            New-Item -ItemType Directory -Force -Path $destAr | Out-Null
-            Copy-Item 'visual-audit-ar/*' $destAr -Recurse -Force
-          }
-          Push-Location $work
-          git add -A
-          git commit -q -m "visual audit for $v"
-          if ($LASTEXITCODE -ne 0) { Write-Host 'nothing new to commit' } else { git push origin visual-audit }
-          Pop-Location
-          Write-Host "photographs: https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/visual-audit/audit/v$v/"
