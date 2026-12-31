@@ -1,0 +1,367 @@
+r-general	Pane	TAURI_DRAG_RESIZE_WINDOW
+r-general	Pane	A Whisper
+r-general	Pane	A Whisper - Web content
+r-general	Document	A Whisper
+r-general	Button	عام
+r-general	Button	السجل
+r-general	Button	صوت النظام
+r-general	Button	النماذج
+r-general	Button	متقدم
+r-general	Button	معالجة لاحقة
+r-general	Button	تصحيح الأخطاء
+r-general	Button	حول
+r-general	Hyperlink	adelredaly
+r-general	Button	طيّ الشريط
+r-general	Text	عام
+r-general	Text	الإملاء
+r-general	Text	اختصار التفريغ الصوتي
+r-general	Button	More information
+r-general	Text	Ctrl + Space
+r-general	Text	سلوك الاختصار
+r-general	Button	More information
+r-general	Button	تلقائي
+r-general	Text	اختصار الإلغاء
+r-general	Button	More information
+r-general	Text	Escape
+r-general	Text	اللغات
+r-general	Text	اللغات المفضلة
+r-general	Button	More information
+r-general	Text	العربية
+r-general	Button	إضافة أخرى
+r-general	Text	الصوت
+r-general	Text	الميكروفون
+r-general	Button	More information
+r-general	Button	Default
+r-general	Text	كتم الصوت أثناء التسجيل
+r-general	Button	More information
+r-general	Text	تنبيهات صوتية
+r-general	Button	More information
+r-general	CheckBox	تنبيهات صوتية
+r-general	Text	جهاز الإخراج
+r-general	Button	More information
+r-general	Button	Default
+r-general	Text	مستوى الصوت
+r-general	Button	More information
+r-general	Slider	مستوى الصوت
+r-general	Text	100%
+r-general	Button	اختر نموذجًا
+r-general	Button	اتحقق دلوقتي
+r-general	Text	•
+r-general	Text	v
+r-general	Text	0.13.22
+r-general	Button	Minimize
+r-general	Button	Maximize
+r-general	Button	Close
+r-history	Pane	TAURI_DRAG_RESIZE_WINDOW
+r-history	Pane	A Whisper
+r-history	Pane	A Whisper - Web content
+r-history	Document	A Whisper
+r-history	Button	عام
+r-history	Button	السجل
+r-history	Button	صوت النظام
+r-history	Button	النماذج
+r-history	Button	متقدم
+r-history	Button	معالجة لاحقة
+r-history	Button	تصحيح الأخطاء
+r-history	Button	حول
+r-history	Hyperlink	adelredaly
+r-history	Button	طيّ الشريط
+r-history	Text	السجل
+r-history	Button	نسخ ملف
+r-history	Button	فتح مجلد التسجيلات
+r-history	Text	لا يوجد تفريغ صوتي بعد. ابدأ التسجيل لبناء سجلك!
+r-history	Button	اختر نموذجًا
+r-history	Button	اتحقق دلوقتي
+r-history	Text	•
+r-history	Text	v
+r-history	Text	0.13.22
+r-history	Button	Minimize
+r-history	Button	Maximize
+r-history	Button	Close
+r-systemaudio	Pane	TAURI_DRAG_RESIZE_WINDOW
+r-systemaudio	Pane	A Whisper
+r-systemaudio	Pane	A Whisper - Web content
+r-systemaudio	Document	A Whisper
+r-systemaudio	Button	عام
+r-systemaudio	Button	السجل
+r-systemaudio	Button	صوت النظام
+r-systemaudio	Button	النماذج
+r-systemaudio	Button	متقدم
+r-systemaudio	Button	معالجة لاحقة
+r-systemaudio	Button	تصحيح الأخطاء
+r-systemaudio	Button	حول
+r-systemaudio	Hyperlink	adelredaly
+r-systemaudio	Button	طيّ الشريط
+r-systemaudio	Text	صوت النظام
+r-systemaudio	Text	00:00:00
+r-systemaudio	Button	بدء التسجيل
+r-systemaudio	Text	00:00:00
+r-systemaudio	Text	00:00:00
+r-systemaudio	Text	الاختصار
+r-systemaudio	Text	اختصار تسجيل صوت النظام
+r-systemaudio	Button	More information
+r-systemaudio	Text	Ctrl + Alt + S
+r-systemaudio	Text	معالجة لاحقة
+r-systemaudio	ComboBox	معالجة لاحقة
+r-systemaudio	Button	شخصية جديدة
+r-systemaudio	Text	التفريغ
+r-systemaudio	Text	ابدأ تسجيلًا، أو اختر واحدًا من الأسفل لقراءته هنا.
+r-systemaudio	Text	جاهز
+r-systemaudio	Text	التسجيلات
+r-systemaudio	Button	اختر نموذجًا
+r-systemaudio	Button	اتحقق دلوقتي
+r-systemaudio	Text	•
+r-systemaudio	Text	v
+r-systemaudio	Text	0.13.22
+r-systemaudio	Button	Minimize
+r-systemaudio	Button	Maximize
+r-systemaudio	Button	Close
+r-models	Pane	TAURI_DRAG_RESIZE_WINDOW
+r-models	Pane	A Whisper
+r-models	Pane	A Whisper - Web content
+r-models	Document	A Whisper
+r-models	Button	عام
+r-models	Button	السجل
+r-models	Button	صوت النظام
+r-models	Button	النماذج
+r-models	Button	متقدم
+r-models	Button	معالجة لاحقة
+r-models	Button	تصحيح الأخطاء
+r-models	Button	حول
+r-models	Hyperlink	adelredaly
+r-models	Button	طيّ الشريط
+r-models	Text	النماذج
+r-models	Button	تغيير اللغات
+r-models	Edit	البحث عن النماذج
+r-models	Button	معاينة مباشرة
+r-models	Button	يترجم
+r-models	Text	على هذا الكمبيوتر
+r-models	Button	إعادة الفحص بحثًا عن النماذج المضافة إلى مجلد النماذج أو ذاكرة Hugging Face التخزينية المؤقتة خارج A Whisper
+r-models	Text	ar
+r-models	Text	السرعة
+r-models	Text	الحجم
+r-models	Button	كيف تُقيَّم النماذج
+r-models	Group	نماذج الكلام
+r-models	Button	فتح مجلد النماذج
+r-models	Text	C:\Users\runneradmin\.cache\huggingface\hub
+r-models	Text	لا يوجد نموذج على هذا الجهاز بعد. اختر واحدًا من القائمة: سيُنزَّل ثم يُستخدم للتفريغ.
+r-models	Text	للغاتك
+r-models	RadioButton	Cohere Transcribe 2 Nano موصى به Q8_0 Fast, accurate dictation in 14 languages on any hardware C+ 503 MB
+r-models	RadioButton	Cohere Transcribe 2 أكثر دقة Q8_0 Most accurate multilingual model in 14 languages. Best with a GPU B− 2.2 GB
+r-models	RadioButton	Cohere Transcribe Arabic Q8_0 Best for Arabic and Arabic/English speakers C+ 2.2 GB
+r-models	RadioButton	Nemotron Streaming 3.5 معاينة مباشرة Q8_0 Fast and accurate transcription in many European languages C− 716 MB
+r-models	Image	معاينة مباشرة
+r-models	Button	اختر نموذجًا
+r-models	Button	اتحقق دلوقتي
+r-models	Text	•
+r-models	Text	v
+r-models	Text	0.13.22
+r-models	Button	Minimize
+r-models	Button	Maximize
+r-models	Button	Close
+r-advanced	Pane	TAURI_DRAG_RESIZE_WINDOW
+r-advanced	Pane	A Whisper
+r-advanced	Pane	A Whisper - Web content
+r-advanced	Document	A Whisper
+r-advanced	Button	عام
+r-advanced	Button	السجل
+r-advanced	Button	صوت النظام
+r-advanced	Button	النماذج
+r-advanced	Button	متقدم
+r-advanced	Button	معالجة لاحقة
+r-advanced	Button	تصحيح الأخطاء
+r-advanced	Button	حول
+r-advanced	Hyperlink	adelredaly
+r-advanced	Button	طيّ الشريط
+r-advanced	Text	متقدم
+r-advanced	Text	التطبيق
+r-advanced	Text	بدء مخفي
+r-advanced	Button	More information
+r-advanced	Text	التشغيل عند بدء التشغيل
+r-advanced	Button	More information
+r-advanced	Text	إظهار أيقونة شريط النظام
+r-advanced	Button	More information
+r-advanced	Text	التراكب
+r-advanced	Button	More information
+r-advanced	Button	مباشر
+r-advanced	Text	موقع التراكب
+r-advanced	Button	More information
+r-advanced	Button	أسفل
+r-advanced	Text	إلغاء تحميل النموذج
+r-advanced	Button	More information
+r-advanced	Button	بعد 5 دقائق
+r-advanced	Text	الميزات التجريبية
+r-advanced	Button	More information
+r-advanced	CheckBox	الميزات التجريبية
+r-advanced	Text	الإخراج
+r-advanced	Text	طريقة اللصق
+r-advanced	Button	More information
+r-advanced	Button	الحافظة (Ctrl+V)
+r-advanced	Text	التعامل مع الحافظة
+r-advanced	Button	More information
+r-advanced	Button	عدم تعديل الحافظة
+r-advanced	Text	إرسال تلقائي
+r-advanced	Button	More information
+r-advanced	Button	إيقاف
+r-advanced	Button	اختر نموذجًا
+r-advanced	Button	اتحقق دلوقتي
+r-advanced	Text	•
+r-advanced	Text	v
+r-advanced	Text	0.13.22
+r-advanced	Button	Minimize
+r-advanced	Button	Maximize
+r-advanced	Button	Close
+r-postprocess	Pane	TAURI_DRAG_RESIZE_WINDOW
+r-postprocess	Pane	A Whisper
+r-postprocess	Pane	A Whisper - Web content
+r-postprocess	Document	A Whisper
+r-postprocess	Button	عام
+r-postprocess	Button	السجل
+r-postprocess	Button	صوت النظام
+r-postprocess	Button	النماذج
+r-postprocess	Button	متقدم
+r-postprocess	Button	معالجة لاحقة
+r-postprocess	Button	تصحيح الأخطاء
+r-postprocess	Button	حول
+r-postprocess	Hyperlink	adelredaly
+r-postprocess	Button	طيّ الشريط
+r-postprocess	Text	معالجة لاحقة
+r-postprocess	Text	مفتاح الاختصار
+r-postprocess	Text	مفتاح المعالجة اللاحقة
+r-postprocess	Button	More information
+r-postprocess	Text	Ctrl + Shift + Space
+r-postprocess	Text	API
+r-postprocess	Text	المزود
+r-postprocess	Button	More information
+r-postprocess	Button	OpenAI
+r-postprocess	Group	ميزة جديدة
+r-postprocess	Text	جديد
+r-postprocess	Text	مدفوع
+r-postprocess	Button	احصل على مفتاح API
+r-postprocess	Text	مفتاح API
+r-postprocess	Button	More information
+r-postprocess	Edit	sk-...
+r-postprocess	Text	النموذج
+r-postprocess	Button	More information
+r-postprocess	Text	اكتب اسم النموذج
+r-postprocess	Text	الشخصية
+r-postprocess	Text	الشخصية المختارة
+r-postprocess	Button	More information
+r-postprocess	Button	اختر شخصية
+r-postprocess	Button	إنشاء شخصية جديدة
+r-postprocess	Text	اختر شخصية من فوق لعرض تفاصيلها وتعديلها.
+r-postprocess	Button	اختر نموذجًا
+r-postprocess	Button	اتحقق دلوقتي
+r-postprocess	Text	•
+r-postprocess	Text	v
+r-postprocess	Text	0.13.22
+r-postprocess	Button	Minimize
+r-postprocess	Button	Maximize
+r-postprocess	Button	Close
+r-debug	Pane	TAURI_DRAG_RESIZE_WINDOW
+r-debug	Pane	A Whisper
+r-debug	Pane	A Whisper - Web content
+r-debug	Document	A Whisper
+r-debug	Button	عام
+r-debug	Button	السجل
+r-debug	Button	صوت النظام
+r-debug	Button	النماذج
+r-debug	Button	متقدم
+r-debug	Button	معالجة لاحقة
+r-debug	Button	تصحيح الأخطاء
+r-debug	Button	حول
+r-debug	Hyperlink	adelredaly
+r-debug	Button	طيّ الشريط
+r-debug	Text	تصحيح الأخطاء
+r-debug	Text	مستوى السجل
+r-debug	Button	More information
+r-debug	Button	Debug
+r-debug	Text	معاينة الجديد
+r-debug	Button	More information
+r-debug	Button	معاينة
+r-debug	Text	معاينة الإعداد الأولي
+r-debug	Button	More information
+r-debug	Button	اختر شاشة
+r-debug	Text	تشغيل الإعداد الأولي
+r-debug	Button	More information
+r-debug	Button	ابدأ
+r-debug	Text	ترحيل النماذج
+r-debug	Button	More information
+r-debug	Button	فتح
+r-debug	Text	التحقق من وجود تحديثات
+r-debug	Button	More information
+r-debug	Text	سمة الصوت
+r-debug	Button	More information
+r-debug	Button	Marimba
+r-debug	Button	Preview sound theme (plays start then stop)
+r-debug	Text	عتبة تصحيح الكلمات
+r-debug	Button	More information
+r-debug	Slider	عتبة تصحيح الكلمات
+r-debug	Text	0.18
+r-debug	Text	تأخير اللصق (قبل)
+r-debug	Button	More information
+r-debug	Slider	تأخير اللصق (قبل)
+r-debug	Text	60ms
+r-debug	Text	تأخير اللصق (بعد)
+r-debug	Button	More information
+r-debug	Slider	تأخير اللصق (بعد)
+r-debug	Text	60ms
+r-debug	Text	لصق موثوق (Beta)
+r-debug	Button	More information
+r-debug	Text	حد الضغط المطوّل
+r-debug	Button	More information
+r-debug	Slider	حد الضغط المطوّل
+r-debug	Text	300ms
+r-debug	Button	اختر نموذجًا
+r-debug	Button	اتحقق دلوقتي
+r-debug	Text	•
+r-debug	Text	v
+r-debug	Text	0.13.22
+r-debug	Button	Minimize
+r-debug	Button	Maximize
+r-debug	Button	Close
+r-about	Pane	TAURI_DRAG_RESIZE_WINDOW
+r-about	Pane	A Whisper
+r-about	Pane	A Whisper - Web content
+r-about	Document	A Whisper
+r-about	Button	عام
+r-about	Button	السجل
+r-about	Button	صوت النظام
+r-about	Button	النماذج
+r-about	Button	متقدم
+r-about	Button	معالجة لاحقة
+r-about	Button	تصحيح الأخطاء
+r-about	Button	حول
+r-about	Hyperlink	adelredaly
+r-about	Button	طيّ الشريط
+r-about	Text	حول
+r-about	Text	التحديثات
+r-about	Text	الإصدار
+r-about	Button	More information
+r-about	Text	v
+r-about	Text	0.13.22
+r-about	Text	التحقق من التحديثات
+r-about	Button	More information
+r-about	Button	اتحقق دلوقتي
+r-about	Text	التحقق من وجود تحديثات
+r-about	Button	More information
+r-about	CheckBox	التحقق من وجود تحديثات
+r-about	Text	المظهر
+r-about	Text	لغة التطبيق
+r-about	Button	More information
+r-about	Button	العربية (Arabic)
+r-about	Text	سمة التطبيق
+r-about	Button	More information
+r-about	Button	داكن
+r-about	Text	تخطيط النافذة
+r-about	Button	More information
+r-about	Button	عمودي
+r-about	Button	مزيد من التفاصيل
+r-about	Button	اختر نموذجًا
+r-about	Button	اتحقق دلوقتي
+r-about	Text	•
+r-about	Text	v
+r-about	Text	0.13.22
+r-about	Button	Minimize
+r-about	Button	Maximize
+r-about	Button	Close
