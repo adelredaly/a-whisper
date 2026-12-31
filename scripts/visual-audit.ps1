@@ -56,6 +56,7 @@ public class VA {
   [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
   [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
   [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+  [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h, int x, int y, int w, int ht, bool repaint);
   [DllImport("user32.dll")] public static extern void mouse_event(uint f, int dx, int dy, int d, UIntPtr e);
   [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left, Top, Right, Bottom; }
   public static IntPtr Find(int pid) {
@@ -121,7 +122,20 @@ function Start-App {
   $w = $script:Rect.Right - $script:Rect.Left
   $h2 = $script:Rect.Bottom - $script:Rect.Top
   if ($w -le 0 -or $h2 -le 0) { throw 'the app window has no size' }
-  Write-Host "  window: $w x $h2 at $($script:Rect.Left),$($script:Rect.Top)"
+
+  # The app remembers where it was last left, and on the runner that put its
+  # bottom edge behind the taskbar: the last rows of every page, and the top of
+  # the footer, were photographed as desktop. Put it at the top-left of the work
+  # area and shrink it only if it would not fit.
+  $work = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
+  $fitW = [math]::Min($w, $work.Width - 8)
+  $fitH = [math]::Min($h2, $work.Height - 8)
+  [void][VA]::MoveWindow($script:Handle, $work.X + 4, $work.Y + 4, $fitW, $fitH, $true)
+  Start-Sleep -Milliseconds 800
+  [void][VA]::GetWindowRect($script:Handle, [ref]$script:Rect)
+  $w = $script:Rect.Right - $script:Rect.Left
+  $h2 = $script:Rect.Bottom - $script:Rect.Top
+  Write-Host "  window: $w x $h2 at $($script:Rect.Left),$($script:Rect.Top) (work area $($work.Width)x$($work.Height))"
 }
 
 # ---- photographs -----------------------------------------------------------
