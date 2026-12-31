@@ -1,0 +1,50 @@
+A Whisper visual audit
+version: 0.13.14
+exe: C:\Users\runneradmin\AppData\Local\A Whisper\a-whisper.exe
+window: 736 x 609
+taken: 2026-12-31T02:43:48.8765821+00:00
+
+photographs:
+  a-general.png  42.7 KB
+  a-general-bottom.png  45.4 KB
+  a-history.png  31.8 KB
+  a-history-bottom.png  31.8 KB
+  a-systemaudio.png  47.4 KB
+  a-systemaudio-bottom.png  42.9 KB
+  a-models.png  51.9 KB
+  a-models-bottom.png  49.7 KB
+  a-models-legend.png  55.8 KB
+  a-advanced.png  49.6 KB
+  a-advanced-bottom.png  46.6 KB
+  a-about.png  40.4 KB
+  a-about-bottom.png  40.4 KB
+  a-about-more-details.png  44.9 KB
+  a-about-more-details-bottom.png  49.6 KB
+  a-dropdown-open.png  46.4 KB
+  a-rail-collapsed.png  38.5 KB
+  a-rail-reopened.png  45.4 KB
+  b-general.png  44.2 KB
+  b-general-bottom.png  46.9 KB
+  b-history.png  33.4 KB
+  b-history-bottom.png  33.4 KB
+  b-systemaudio.png  49 KB
+  b-systemaudio-bottom.png  44.6 KB
+  b-models.png  54.8 KB
+  b-models-bottom.png  52.8 KB
+  b-models-legend.png  57.5 KB
+  b-advanced.png  51 KB
+  b-advanced-bottom.png  51.6 KB
+  b-postprocess.png  48.8 KB
+  b-postprocess-bottom.png  47.7 KB
+  b-debug.png  51.5 KB
+  b-debug-bottom.png  43.7 KB
+  b-about.png  42 KB
+  b-about-bottom.png  42 KB
+  b-about-more-details.png  46.3 KB
+  b-about-more-details-bottom.png  51.3 KB
+  b-dropdown-open.png  47.8 KB
+  b-rail-collapsed.png  39.6 KB
+  b-rail-reopened.png  46.8 KB
+
+notes:
+  none
