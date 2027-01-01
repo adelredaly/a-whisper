@@ -7,7 +7,7 @@ language: ar
 window: 720 x 600 (client area)
 client origin: 0,0 (clicks and wheel placed from here)
 asked width: as remembered
-taken: 2027-01-01T16:02:56.6513578+00:00
+taken: 2027-01-01T16:42:59.9242295+00:00
 
 photographs:
   r-general.png  26.6 KB
@@ -28,7 +28,7 @@ photographs:
   r-about.png  36.2 KB
   r-about-bottom.png  44.3 KB
   r-about-more-details.png  28.7 KB
-  r-about-more-details-bottom.png  47.3 KB
+  r-about-more-details-bottom.png  47.4 KB
   r-rail-collapsed.png  24 KB
   r-rail-reopened.png  28.9 KB
 
