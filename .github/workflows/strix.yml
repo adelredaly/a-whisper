@@ -1,0 +1,58 @@
+# Strix, the open-source pentest agent, against this repo. It needs a model:
+# STRIX_LLM names it and LLM_API_KEY is the key. Both live in repository
+# secrets; nothing here invents or stores a key. Without them the job stops at
+# the first step with a plain message, which is the answer we want rather than
+# a scan that quietly did nothing.
+name: Strix security scan
+
+on:
+  workflow_dispatch:
+    inputs:
+      scan_mode:
+        description: 'quick or standard'
+        required: false
+        default: 'quick'
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Check that a model is configured
+        env:
+          STRIX_LLM: ${{ secrets.STRIX_LLM }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: |
+          missing=0
+          if [ -z "${STRIX_LLM}" ]; then echo "::error::STRIX_LLM is empty: no Strix model is configured for this repository"; missing=1; fi
+          if [ -z "${LLM_API_KEY}" ]; then echo "::error::LLM_API_KEY is empty: no Strix model key is configured for this repository"; missing=1; fi
+          exit $missing
+
+      - name: Install Strix
+        run: |
+          curl -sSL https://strix.ai/install | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Run Strix
+        env:
+          STRIX_LLM: ${{ secrets.STRIX_LLM }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: strix -n -t ./ --scan-mode "${{ inputs.scan_mode }}"
+
+      - name: Keep the scan output
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: strix-scan
+          path: |
+            strix_runs
+            ~/.strix
+          if-no-files-found: warn
+          retention-days: 30
