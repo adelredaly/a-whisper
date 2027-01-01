@@ -134,11 +134,12 @@ a-models	Button	Open models folder
 a-models	Text	C:\Users\runneradmin\.cache\huggingface\hub
 a-models	Text	No model on this computer yet. Pick one below: it downloads, then it's used for transcription.
 a-models	Text	For your languages
+a-models	RadioButton	TinyASR English Live preview English (with Russian and Ukrainian): 32 MB, fast on any CPU ? 32.0 MB
+a-models	Image	Live preview
 a-models	RadioButton	Parakeet Unified English 0.6B Recommended Live preview Best all-around choice for English dictation A− 697 MB
 a-models	Image	Live preview
 a-models	RadioButton	Qwen3-ASR 1.7B More accurate Top accuracy across languages. Best on Apple Silicon or a GPU A 2.0 GB
 a-models	RadioButton	Cohere Transcribe 2 Nano Fast, accurate dictation in 14 languages on any hardware A− 503 MB
-a-models	RadioButton	Parakeet TDT 0.6B v2 Excellent English only model, runs on any hardware A− 695 MB
 a-models	Button	Choose a model
 a-models	Button	Check now
 a-models	Text	•
@@ -384,11 +385,12 @@ b-models	Button	Open models folder
 b-models	Text	C:\Users\runneradmin\.cache\huggingface\hub
 b-models	Text	No model on this computer yet. Pick one below: it downloads, then it's used for transcription.
 b-models	Text	For your languages
+b-models	RadioButton	TinyASR English Live preview English (with Russian and Ukrainian): 32 MB, fast on any CPU ? 32.0 MB
+b-models	Image	Live preview
 b-models	RadioButton	Parakeet Unified English 0.6B Recommended Live preview Q8_0 Best all-around choice for English dictation A− 697 MB
 b-models	Image	Live preview
 b-models	RadioButton	Qwen3-ASR 1.7B More accurate Q8_0 Top accuracy across languages. Best on Apple Silicon or a GPU A 2.0 GB
 b-models	RadioButton	Cohere Transcribe 2 Nano Q8_0 Fast, accurate dictation in 14 languages on any hardware A− 503 MB
-b-models	RadioButton	Parakeet TDT 0.6B v2 Q8_0 Excellent English only model, runs on any hardware A− 695 MB
 b-models	Button	Choose a model
 b-models	Button	Check now
 b-models	Text	•
