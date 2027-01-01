@@ -79,6 +79,7 @@ jobs:
           cache: true
 
       - name: Build, install and smoke-test
+        timeout-minutes: 45
         shell: pwsh
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
@@ -99,6 +100,7 @@ jobs:
 
 
       - name: The two dialect rows, on the Models page
+        timeout-minutes: 25
         if: inputs.model_proof == 'true' || inputs.publish == 'true' || startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
         run: |
@@ -112,6 +114,7 @@ jobs:
       # transcripts can be compared on one machine and one clip. Runs for a
       # proof run, a publish, and a tag: nothing reaches the feed without it.
       - name: Arabic model proof (dialect model vs whisper-large-v3)
+        timeout-minutes: 45
         if: inputs.model_proof == 'true' || inputs.publish == 'true' || startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
         run: |
@@ -183,6 +186,7 @@ jobs:
           }
 
       - name: Visual audit (every screen and state)
+        timeout-minutes: 30
         if: always()
         continue-on-error: true
         shell: pwsh
@@ -194,6 +198,8 @@ jobs:
           # Models page's Egyptian block, which shows only when Arabic is one of
           # the app's languages.
           pwsh -NoProfile -File "$env:BUILD_DIR\scripts\visual-audit.ps1" -Installer $setup.FullName -Out visual-audit-ar -Mode ar
+          # The blue glass theme, photographed like the other two.
+          pwsh -NoProfile -File "$env:BUILD_DIR\scripts\visual-audit.ps1" -Installer $setup.FullName -Out visual-audit-blue -Mode blue
 
       - name: Keep the audit photographs
         if: always()
@@ -204,6 +210,7 @@ jobs:
           path: |
             visual-audit
             visual-audit-ar
+            visual-audit-blue
           if-no-files-found: warn
 
       - name: Publish the audit photographs to the visual-audit branch
@@ -249,6 +256,7 @@ jobs:
       # Publishing without a proof is refused. The proof file is the record
       # that both models downloaded and produced Arabic text on this build.
       - name: Refuse to publish without a model proof
+        timeout-minutes: 10
         if: startsWith(github.ref, 'refs/tags/v') || inputs.publish == 'true'
         shell: pwsh
         run: |
