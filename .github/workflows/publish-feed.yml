@@ -12,16 +12,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # Without a checkout the workspace is empty, scripts/publish-feed.ps1 is
+      # not there to run, and the job dies on a missing file rather than on the
+      # feed. The script downloads the installer itself; it only needs to exist.
+      - uses: actions/checkout@v5
       - name: Publish the newest installer to the update feed
         shell: pwsh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           UPDATES_TOKEN: ${{ secrets.UPDATES_TOKEN }}
         run: |
-          $zip = Get-ChildItem -Filter '*.zip' -ErrorAction SilentlyContinue | Select-Object -First 1
-          if ($zip) {
-            Expand-Archive -Path $zip.FullName -DestinationPath "$env:RUNNER_TEMP/src" -Force
-            $root = Get-ChildItem "$env:RUNNER_TEMP/src" -Directory | Select-Object -First 1
-            Set-Location $root.FullName
-          }
           pwsh -NoProfile -File scripts/publish-feed.ps1
