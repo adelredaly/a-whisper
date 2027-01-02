@@ -49,7 +49,7 @@ $sig = (Get-Content $sigFile.FullName -Raw).Trim()
 $url = "https://github.com/$feed/releases/download/v$version/$assetName"
 $manifest = [ordered]@{
   version   = $version
-  notes     = "A Whisper $version"
+  notes     = "A Whisper $version. TinyASR hears Arabic and English in one model: the language is picked for every sentence, so a sentence is never half Arabic and half English."
   pub_date  = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
   platforms = [ordered]@{ 'windows-x86_64' = [ordered]@{ signature = $sig; url = $url } }
 }
@@ -83,7 +83,10 @@ function Upload($release, $path, $name) {
     Write-Host "  uploaded $name ($([math]::Round($bytes.Length/1MB,1)) MB)"
     return $r
   } catch {
-    $msg = $_.Exception.Message
+    # PowerShell 7 keeps the API's JSON body out of Exception.Message: the
+    # error code only appears in ErrorDetails, and that is where GitHub says
+    # "already_exists" for an asset that is already on the release.
+    $msg = "$($_.Exception.Message) $($_.ErrorDetails.Message)"
     if ($msg -match 'already_exists') { Write-Host "  $name already on the release"; return $null }
     throw
   }
