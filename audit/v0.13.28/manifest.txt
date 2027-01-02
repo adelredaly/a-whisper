@@ -7,7 +7,7 @@ language: en
 window: 720 x 600 (client area)
 client origin: 0,0 (clicks and wheel placed from here)
 asked width: as remembered
-taken: 2027-01-02T19:49:05.6126410+00:00
+taken: 2027-01-02T20:27:31.4075121+00:00
 
 photographs:
   a-general.png  27.3 KB
@@ -48,7 +48,7 @@ photographs:
   b-lab-terms-off.png  36.2 KB
   b-lab-terms-on.png  28.6 KB
   b-about.png  37.7 KB
-  b-about-bottom.png  46.2 KB
+  b-about-bottom.png  46.1 KB
   b-about-more-details.png  31.1 KB
   b-about-more-details-bottom.png  49.6 KB
   b-dropdown-open.png  32.5 KB
