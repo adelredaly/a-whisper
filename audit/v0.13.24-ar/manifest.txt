@@ -7,7 +7,7 @@ language: ar
 window: 720 x 600 (client area)
 client origin: 0,0 (clicks and wheel placed from here)
 asked width: as remembered
-taken: 2027-01-01T23:43:08.5327863+00:00
+taken: 2027-01-02T00:31:18.5444930+00:00
 
 photographs:
   r-general.png  26.6 KB
