@@ -1,0 +1,76 @@
+r-general	TAURI_DRAG_RESIZE_WINDOW
+r-general	More information
+r-general	إعدادات AR Adel Arabic
+r-general	AR Adel Arabic
+r-general	Minimize
+r-general	Maximize
+r-general	Close
+r-history	TAURI_DRAG_RESIZE_WINDOW
+r-history	AR Adel Arabic
+r-history	Minimize
+r-history	Maximize
+r-history	Close
+r-systemaudio	TAURI_DRAG_RESIZE_WINDOW
+r-systemaudio	More information
+r-systemaudio	tinyasr-ar
+r-systemaudio	AR Adel Arabic
+r-systemaudio	Minimize
+r-systemaudio	Maximize
+r-systemaudio	Close
+r-models	TAURI_DRAG_RESIZE_WINDOW
+r-models	ar
+r-models	حذف AR Adel Arabic
+r-models	حذف AR Adel English
+r-models	حذف AR ADEL
+r-models	AR Adel Arabic
+r-models	Minimize
+r-models	Maximize
+r-models	Close
+r-advanced	TAURI_DRAG_RESIZE_WINDOW
+r-advanced	More information
+r-advanced	AR Adel Arabic
+r-advanced	Minimize
+r-advanced	Maximize
+r-advanced	Close
+r-postprocess	TAURI_DRAG_RESIZE_WINDOW
+r-postprocess	More information
+r-postprocess	API
+r-postprocess	احصل على مفتاح API
+r-postprocess	مفتاح API
+r-postprocess	sk-...
+r-postprocess	AR Adel Arabic
+r-postprocess	Minimize
+r-postprocess	Maximize
+r-postprocess	Close
+r-debug	TAURI_DRAG_RESIZE_WINDOW
+r-debug	More information
+r-debug	Debug
+r-debug	Preview sound theme (plays start then stop)
+r-debug	AR Adel Arabic
+r-debug	Minimize
+r-debug	Maximize
+r-debug	Close
+r-lab	TAURI_DRAG_RESIZE_WINDOW
+r-lab	More information
+r-lab	AR ADELكاس العربتعديلحذف
+r-lab	AR ADEL
+r-lab	حذف AR ADEL
+r-lab	AR Adel Arabic
+r-lab	Minimize
+r-lab	Maximize
+r-lab	Close
+r-lab-terms-on	TAURI_DRAG_RESIZE_WINDOW
+r-lab-terms-on	More information
+r-lab-terms-on	إعدادات AR Adel Arabic
+r-lab-terms-on	AR Adel Arabic
+r-lab-terms-on	Minimize
+r-lab-terms-on	Maximize
+r-lab-terms-on	Close
+r-about	TAURI_DRAG_RESIZE_WINDOW
+r-about	More information
+r-about	العربية (Arabic)
+r-about	AR ADEL
+r-about	AR Adel Arabic
+r-about	Minimize
+r-about	Maximize
+r-about	Close

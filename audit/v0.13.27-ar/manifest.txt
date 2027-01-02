@@ -1,0 +1,45 @@
+A Whisper visual audit
+version: 0.13.27
+exe: C:\Users\runneradmin\AppData\Local\A Whisper\a-whisper.exe
+mode: ar
+theme: dark
+language: ar
+window: 720 x 600 (client area)
+client origin: 0,0 (clicks and wheel placed from here)
+asked width: as remembered
+taken: 2027-01-02T18:11:34.9203368+00:00
+
+photographs:
+  r-general.png  27.1 KB
+  r-general-bottom.png  32.3 KB
+  r-history.png  17 KB
+  r-history-bottom.png  17 KB
+  r-systemaudio.png  25.5 KB
+  r-systemaudio-bottom.png  24 KB
+  r-models.png  36.4 KB
+  r-models-bottom.png  36.6 KB
+  r-models-legend.png  43.5 KB
+  r-advanced.png  34.1 KB
+  r-advanced-bottom.png  34.8 KB
+  r-postprocess.png  32.9 KB
+  r-postprocess-bottom.png  31.5 KB
+  r-debug.png  36 KB
+  r-debug-bottom.png  27.7 KB
+  r-lab.png  28.1 KB
+  r-lab-bottom.png  28.3 KB
+  r-lab-terms-off.png  28.1 KB
+  r-lab-terms-on.png  27.1 KB
+  r-about.png  36.9 KB
+  r-about-bottom.png  45 KB
+  r-about-more-details.png  29.3 KB
+  r-about-more-details-bottom.png  48 KB
+  r-rail-collapsed.png  24.1 KB
+  r-rail-reopened.png  29.5 KB
+
+notes:
+  the switch did not reach the store (custom_terms_enabled=True)
+  custom_terms_enabled came back as True after a restart
+  the custom-terms switch could not be turned back on
+  layout dropdown not found by name
+  collapse control reached by position (not by name)
+  76 labels are still in English while the app is in 'ar' - see latin-strings.txt
