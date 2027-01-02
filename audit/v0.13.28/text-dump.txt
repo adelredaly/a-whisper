@@ -1,0 +1,705 @@
+a-general	Pane	TAURI_DRAG_RESIZE_WINDOW
+a-general	Pane	A Whisper
+a-general	Pane	A Whisper - Web content
+a-general	Document	A Whisper
+a-general	Button	General
+a-general	Button	History
+a-general	Button	Models
+a-general	Button	Advanced
+a-general	Button	Lab
+a-general	Button	About
+a-general	Button	Collapse
+a-general	Text	General
+a-general	Text	Lab
+a-general	Text	Show the Lab
+a-general	Button	More information
+a-general	CheckBox	Show the Lab
+a-general	Text	Dictation
+a-general	Text	Transcribe Shortcut
+a-general	Button	More information
+a-general	Text	Ctrl + Space
+a-general	Text	Shortcut Behavior
+a-general	Button	More information
+a-general	Button	Auto
+a-general	Text	Cancel Shortcut
+a-general	Button	More information
+a-general	Text	Escape
+a-general	Text	Languages
+a-general	Text	Preferred Languages
+a-general	Button	More information
+a-general	Text	English
+a-general	Button	Add another
+a-general	Text	AR Adel Arabic Settings
+a-general	Text	Language
+a-general	Button	More information
+a-general	Button	Auto
+a-general	Text	Sound
+a-general	Button	AR Adel Arabic
+a-general	Button	Check now
+a-general	Text	•
+a-general	Text	v
+a-general	Text	0.13.28
+a-general	Button	Minimize
+a-general	Button	Maximize
+a-general	Button	Close
+a-history	Pane	TAURI_DRAG_RESIZE_WINDOW
+a-history	Pane	A Whisper
+a-history	Pane	A Whisper - Web content
+a-history	Document	A Whisper
+a-history	Button	General
+a-history	Button	History
+a-history	Button	Models
+a-history	Button	Advanced
+a-history	Button	Lab
+a-history	Button	About
+a-history	Button	Collapse
+a-history	Text	History
+a-history	Button	Transcribe File
+a-history	Button	Open Recordings Folder
+a-history	Text	No transcriptions yet. Start recording to build your history!
+a-history	Button	AR Adel Arabic
+a-history	Button	Check now
+a-history	Text	•
+a-history	Text	v
+a-history	Text	0.13.28
+a-history	Button	Minimize
+a-history	Button	Maximize
+a-history	Button	Close
+a-models	Pane	TAURI_DRAG_RESIZE_WINDOW
+a-models	Pane	A Whisper
+a-models	Pane	A Whisper - Web content
+a-models	Document	A Whisper
+a-models	Button	General
+a-models	Button	History
+a-models	Button	Models
+a-models	Button	Advanced
+a-models	Button	Lab
+a-models	Button	About
+a-models	Button	Collapse
+a-models	Text	Models
+a-models	Button	Change languages
+a-models	Edit	Search models
+a-models	Button	Live preview
+a-models	Button	Translates
+a-models	Text	On this computer
+a-models	Button	Rescan for models added to the models folder or Hugging Face cache outside the app
+a-models	Text	en
+a-models	Text	Speed
+a-models	Text	Size
+a-models	Button	How models are graded
+a-models	Group	Speech models
+a-models	Button	Open models folder
+a-models	Text	C:\Users\runneradmin\.cache\huggingface\hub
+a-models	RadioButton	AR Adel Arabic Live preview AR Adel Arabic: Egyptian first, 30 MB, fast on any CPU New 30.0 MB Delete AR Adel Arabic
+a-models	Image	Live preview
+a-models	Button	Delete AR Adel Arabic
+a-models	RadioButton	AR Adel English Live preview AR Adel English: with Russian and Ukrainian, 32 MB, fast on any CPU New 32.0 MB Delete AR Adel English
+a-models	Image	Live preview
+a-models	Button	Delete AR Adel English
+a-models	RadioButton	AR ADEL Live preview AR ADEL: Arabic and English with a language detector, 66 MB, the language is picked per sentence New 66.0 MB Delete AR ADEL
+a-models	Image	Live preview
+a-models	Button	Delete AR ADEL
+a-models	Text	For your languages
+a-models	RadioButton	Parakeet Unified English 0.6B Recommended Live preview Best all-around choice for English dictation A− 697 MB
+a-models	Image	Live preview
+a-models	RadioButton	Qwen3-ASR 1.7B More accurate Top accuracy across languages. Best on Apple Silicon or a GPU A 2.0 GB
+a-models	Button	AR Adel Arabic
+a-models	Button	Check now
+a-models	Text	•
+a-models	Text	v
+a-models	Text	0.13.28
+a-models	Button	Minimize
+a-models	Button	Maximize
+a-models	Button	Close
+a-advanced	Pane	TAURI_DRAG_RESIZE_WINDOW
+a-advanced	Pane	A Whisper
+a-advanced	Pane	A Whisper - Web content
+a-advanced	Document	A Whisper
+a-advanced	Button	General
+a-advanced	Button	History
+a-advanced	Button	Models
+a-advanced	Button	Advanced
+a-advanced	Button	Lab
+a-advanced	Button	About
+a-advanced	Button	Collapse
+a-advanced	Text	Advanced
+a-advanced	Text	App
+a-advanced	Text	Start Hidden
+a-advanced	Button	More information
+a-advanced	Text	Launch on Startup
+a-advanced	Button	More information
+a-advanced	Text	Show Tray Icon
+a-advanced	Button	More information
+a-advanced	Text	Overlay
+a-advanced	Button	More information
+a-advanced	Button	Live
+a-advanced	Text	Overlay Position
+a-advanced	Button	More information
+a-advanced	Button	Bottom
+a-advanced	Text	Unload Model
+a-advanced	Button	More information
+a-advanced	Button	After 5 minutes
+a-advanced	Text	Experimental Features
+a-advanced	Button	More information
+a-advanced	CheckBox	Experimental Features
+a-advanced	Text	Output
+a-advanced	Text	Paste Method
+a-advanced	Button	More information
+a-advanced	Button	Clipboard (Ctrl+V)
+a-advanced	Text	Clipboard Handling
+a-advanced	Button	More information
+a-advanced	Button	Don't Modify Clipboard
+a-advanced	Text	Auto Submit
+a-advanced	Button	More information
+a-advanced	Button	Off
+a-advanced	Button	AR Adel Arabic
+a-advanced	Button	Check now
+a-advanced	Text	•
+a-advanced	Text	v
+a-advanced	Text	0.13.28
+a-advanced	Button	Minimize
+a-advanced	Button	Maximize
+a-advanced	Button	Close
+a-lab	Pane	TAURI_DRAG_RESIZE_WINDOW
+a-lab	Pane	A Whisper
+a-lab	Pane	A Whisper - Web content
+a-lab	Document	A Whisper
+a-lab	Button	General
+a-lab	Button	History
+a-lab	Button	Models
+a-lab	Button	Advanced
+a-lab	Button	Lab
+a-lab	Button	About
+a-lab	Button	Collapse
+a-lab	Text	Lab
+a-lab	Text	Experiments still being tried. Each one has its own switch, and the ones you turn off stay off.
+a-lab	Text	Experiments
+a-lab	Text	Custom terms
+a-lab	Button	More information
+a-lab	CheckBox	Custom terms
+a-lab	Text	Correct English words
+a-lab	Button	More information
+a-lab	CheckBox	Correct English words
+a-lab	Text	System Audio
+a-lab	Button	More information
+a-lab	CheckBox	System Audio
+a-lab	Text	Your terms
+a-lab	Edit	The term as you want it written
+a-lab	Edit	What it comes back as, comma separated
+a-lab	Button	Add term
+a-lab	ListItem	AR ADELكاس العربEditRemove
+a-lab	Text	AR ADEL
+a-lab	Text	كاس العرب
+a-lab	Button	Edit
+a-lab	Button	Remove AR ADEL
+a-lab	Text	Matching ignores Arabic diacritics and the spellings you list as mishearings; the term itself keeps its exact letters, so "علي" and "على" stay different words. Up to six words per term, and a prefix like ال or و is matched too, so you do not need to list those forms.
+a-lab	Text	What it changed
+a-lab	Button	AR Adel Arabic
+a-lab	Button	Check now
+a-lab	Text	•
+a-lab	Text	v
+a-lab	Text	0.13.28
+a-lab	Button	Minimize
+a-lab	Button	Maximize
+a-lab	Button	Close
+a-lab-terms-on	Pane	TAURI_DRAG_RESIZE_WINDOW
+a-lab-terms-on	Pane	A Whisper
+a-lab-terms-on	Pane	A Whisper - Web content
+a-lab-terms-on	Document	A Whisper
+a-lab-terms-on	Button	General
+a-lab-terms-on	Button	History
+a-lab-terms-on	Button	Models
+a-lab-terms-on	Button	Advanced
+a-lab-terms-on	Button	Lab
+a-lab-terms-on	Button	About
+a-lab-terms-on	Button	Collapse
+a-lab-terms-on	Text	General
+a-lab-terms-on	Text	Lab
+a-lab-terms-on	Text	Show the Lab
+a-lab-terms-on	Button	More information
+a-lab-terms-on	CheckBox	Show the Lab
+a-lab-terms-on	Text	Dictation
+a-lab-terms-on	Text	Transcribe Shortcut
+a-lab-terms-on	Button	More information
+a-lab-terms-on	Text	Ctrl + Space
+a-lab-terms-on	Text	Shortcut Behavior
+a-lab-terms-on	Button	More information
+a-lab-terms-on	Button	Auto
+a-lab-terms-on	Text	Cancel Shortcut
+a-lab-terms-on	Button	More information
+a-lab-terms-on	Text	Escape
+a-lab-terms-on	Text	Languages
+a-lab-terms-on	Text	Preferred Languages
+a-lab-terms-on	Button	More information
+a-lab-terms-on	Text	English
+a-lab-terms-on	Button	Add another
+a-lab-terms-on	Text	AR Adel Arabic Settings
+a-lab-terms-on	Text	Language
+a-lab-terms-on	Button	More information
+a-lab-terms-on	Button	Auto
+a-lab-terms-on	Text	Sound
+a-lab-terms-on	Button	AR Adel Arabic
+a-lab-terms-on	Button	Check now
+a-lab-terms-on	Text	•
+a-lab-terms-on	Text	v
+a-lab-terms-on	Text	0.13.28
+a-lab-terms-on	Button	Minimize
+a-lab-terms-on	Button	Maximize
+a-lab-terms-on	Button	Close
+a-about	Pane	TAURI_DRAG_RESIZE_WINDOW
+a-about	Pane	A Whisper
+a-about	Pane	A Whisper - Web content
+a-about	Document	A Whisper
+a-about	Button	General
+a-about	Button	History
+a-about	Button	Models
+a-about	Button	Advanced
+a-about	Button	Lab
+a-about	Button	About
+a-about	Button	Collapse
+a-about	Text	About
+a-about	Text	Updates
+a-about	Text	Version
+a-about	Button	More information
+a-about	Text	v
+a-about	Text	0.13.28
+a-about	Text	Check for updates
+a-about	Button	More information
+a-about	Button	Check now
+a-about	Text	Check automatically
+a-about	Button	More information
+a-about	CheckBox	Check automatically
+a-about	Text	Appearance
+a-about	Text	Application Language
+a-about	Button	More information
+a-about	Button	English (English)
+a-about	Text	Application Theme
+a-about	Button	More information
+a-about	Button	Dark
+a-about	Text	Window layout
+a-about	Button	More information
+a-about	Button	Rail
+a-about	Button	More details
+a-about	Hyperlink	GitHub
+a-about	Image	AR ADEL
+a-about	Button	AR Adel Arabic
+a-about	Button	Check now
+a-about	Text	•
+a-about	Text	v
+a-about	Text	0.13.28
+a-about	Button	Minimize
+a-about	Button	Maximize
+a-about	Button	Close
+b-general	Pane	TAURI_DRAG_RESIZE_WINDOW
+b-general	Pane	A Whisper
+b-general	Pane	A Whisper - Web content
+b-general	Document	A Whisper
+b-general	Button	General
+b-general	Button	History
+b-general	Button	Models
+b-general	Button	Advanced
+b-general	Button	Characters
+b-general	Button	Debug
+b-general	Button	Lab
+b-general	Button	About
+b-general	Button	Collapse
+b-general	Text	General
+b-general	Text	Lab
+b-general	Text	Show the Lab
+b-general	Button	More information
+b-general	CheckBox	Show the Lab
+b-general	Text	Dictation
+b-general	Text	Transcribe Shortcut
+b-general	Button	More information
+b-general	Text	Ctrl + Space
+b-general	Text	Shortcut Behavior
+b-general	Button	More information
+b-general	Button	Auto
+b-general	Text	Cancel Shortcut
+b-general	Button	More information
+b-general	Text	Escape
+b-general	Text	Languages
+b-general	Text	Preferred Languages
+b-general	Button	More information
+b-general	Text	English
+b-general	Button	Add another
+b-general	Text	AR Adel Arabic Settings
+b-general	Text	Language
+b-general	Button	More information
+b-general	Button	Auto
+b-general	Text	Sound
+b-general	Button	AR Adel Arabic
+b-general	Button	Check now
+b-general	Text	•
+b-general	Text	v
+b-general	Text	0.13.28
+b-general	Button	Minimize
+b-general	Button	Maximize
+b-general	Button	Close
+b-history	Pane	TAURI_DRAG_RESIZE_WINDOW
+b-history	Pane	A Whisper
+b-history	Pane	A Whisper - Web content
+b-history	Document	A Whisper
+b-history	Button	General
+b-history	Button	History
+b-history	Button	Models
+b-history	Button	Advanced
+b-history	Button	Characters
+b-history	Button	Debug
+b-history	Button	Lab
+b-history	Button	About
+b-history	Button	Collapse
+b-history	Text	History
+b-history	Button	Transcribe File
+b-history	Button	Open Recordings Folder
+b-history	Text	No transcriptions yet. Start recording to build your history!
+b-history	Button	AR Adel Arabic
+b-history	Button	Check now
+b-history	Text	•
+b-history	Text	v
+b-history	Text	0.13.28
+b-history	Button	Minimize
+b-history	Button	Maximize
+b-history	Button	Close
+b-models	Pane	TAURI_DRAG_RESIZE_WINDOW
+b-models	Pane	A Whisper
+b-models	Pane	A Whisper - Web content
+b-models	Document	A Whisper
+b-models	Button	General
+b-models	Button	History
+b-models	Button	Models
+b-models	Button	Advanced
+b-models	Button	Characters
+b-models	Button	Debug
+b-models	Button	Lab
+b-models	Button	About
+b-models	Button	Collapse
+b-models	Text	Models
+b-models	Button	Change languages
+b-models	Edit	Search models
+b-models	Button	Live preview
+b-models	Button	Translates
+b-models	Text	On this computer
+b-models	Button	Rescan for models added to the models folder or Hugging Face cache outside the app
+b-models	Text	en
+b-models	Text	Speed
+b-models	Text	Size
+b-models	Button	How models are graded
+b-models	Group	Speech models
+b-models	Button	Open models folder
+b-models	Text	C:\Users\runneradmin\.cache\huggingface\hub
+b-models	RadioButton	AR Adel Arabic Live preview AR Adel Arabic: Egyptian first, 30 MB, fast on any CPU New 30.0 MB Delete AR Adel Arabic
+b-models	Image	Live preview
+b-models	Button	Delete AR Adel Arabic
+b-models	RadioButton	AR Adel English Live preview AR Adel English: with Russian and Ukrainian, 32 MB, fast on any CPU New 32.0 MB Delete AR Adel English
+b-models	Image	Live preview
+b-models	Button	Delete AR Adel English
+b-models	RadioButton	AR ADEL Live preview AR ADEL: Arabic and English with a language detector, 66 MB, the language is picked per sentence New 66.0 MB Delete AR ADEL
+b-models	Image	Live preview
+b-models	Button	Delete AR ADEL
+b-models	Text	For your languages
+b-models	RadioButton	Parakeet Unified English 0.6B Recommended Live preview Q8_0 Best all-around choice for English dictation A− 697 MB
+b-models	Image	Live preview
+b-models	RadioButton	Qwen3-ASR 1.7B More accurate Q8_0 Top accuracy across languages. Best on Apple Silicon or a GPU A 2.0 GB
+b-models	Button	AR Adel Arabic
+b-models	Button	Check now
+b-models	Text	•
+b-models	Text	v
+b-models	Text	0.13.28
+b-models	Button	Minimize
+b-models	Button	Maximize
+b-models	Button	Close
+b-advanced	Pane	TAURI_DRAG_RESIZE_WINDOW
+b-advanced	Pane	A Whisper
+b-advanced	Pane	A Whisper - Web content
+b-advanced	Document	A Whisper
+b-advanced	Button	General
+b-advanced	Button	History
+b-advanced	Button	Models
+b-advanced	Button	Advanced
+b-advanced	Button	Characters
+b-advanced	Button	Debug
+b-advanced	Button	Lab
+b-advanced	Button	About
+b-advanced	Button	Collapse
+b-advanced	Text	Advanced
+b-advanced	Text	App
+b-advanced	Text	Start Hidden
+b-advanced	Button	More information
+b-advanced	Text	Launch on Startup
+b-advanced	Button	More information
+b-advanced	Text	Show Tray Icon
+b-advanced	Button	More information
+b-advanced	Text	Overlay
+b-advanced	Button	More information
+b-advanced	Button	Live
+b-advanced	Text	Overlay Position
+b-advanced	Button	More information
+b-advanced	Button	Bottom
+b-advanced	Text	Unload Model
+b-advanced	Button	More information
+b-advanced	Button	After 5 minutes
+b-advanced	Text	Experimental Features
+b-advanced	Button	More information
+b-advanced	CheckBox	Experimental Features
+b-advanced	Text	Output
+b-advanced	Text	Paste Method
+b-advanced	Button	More information
+b-advanced	Button	Clipboard (Ctrl+V)
+b-advanced	Text	Clipboard Handling
+b-advanced	Button	More information
+b-advanced	Button	Don't Modify Clipboard
+b-advanced	Text	Auto Submit
+b-advanced	Button	More information
+b-advanced	Button	Off
+b-advanced	Button	AR Adel Arabic
+b-advanced	Button	Check now
+b-advanced	Text	•
+b-advanced	Text	v
+b-advanced	Text	0.13.28
+b-advanced	Button	Minimize
+b-advanced	Button	Maximize
+b-advanced	Button	Close
+b-postprocess	Pane	TAURI_DRAG_RESIZE_WINDOW
+b-postprocess	Pane	A Whisper
+b-postprocess	Pane	A Whisper - Web content
+b-postprocess	Document	A Whisper
+b-postprocess	Button	General
+b-postprocess	Button	History
+b-postprocess	Button	Models
+b-postprocess	Button	Advanced
+b-postprocess	Button	Characters
+b-postprocess	Button	Debug
+b-postprocess	Button	Lab
+b-postprocess	Button	About
+b-postprocess	Button	Collapse
+b-postprocess	Text	Characters
+b-postprocess	Text	Hotkey
+b-postprocess	Text	Post-Processing Hotkey
+b-postprocess	Button	More information
+b-postprocess	Text	Ctrl + Shift + Space
+b-postprocess	Text	API
+b-postprocess	Text	Provider
+b-postprocess	Button	More information
+b-postprocess	Button	OpenAI
+b-postprocess	Group	New feature
+b-postprocess	Text	NEW
+b-postprocess	Text	PAID
+b-postprocess	Button	Get API key
+b-postprocess	Text	API Key
+b-postprocess	Button	More information
+b-postprocess	Edit	sk-...
+b-postprocess	Text	Model
+b-postprocess	Button	More information
+b-postprocess	Text	Type a model name
+b-postprocess	Text	Character
+b-postprocess	Text	Selected Character
+b-postprocess	Button	More information
+b-postprocess	Button	Select a character
+b-postprocess	Button	Create New Character
+b-postprocess	Text	Select a character above to view and edit its details.
+b-postprocess	Button	AR Adel Arabic
+b-postprocess	Button	Check now
+b-postprocess	Text	•
+b-postprocess	Text	v
+b-postprocess	Text	0.13.28
+b-postprocess	Button	Minimize
+b-postprocess	Button	Maximize
+b-postprocess	Button	Close
+b-debug	Pane	TAURI_DRAG_RESIZE_WINDOW
+b-debug	Pane	A Whisper
+b-debug	Pane	A Whisper - Web content
+b-debug	Document	A Whisper
+b-debug	Button	General
+b-debug	Button	History
+b-debug	Button	Models
+b-debug	Button	Advanced
+b-debug	Button	Characters
+b-debug	Button	Debug
+b-debug	Button	Lab
+b-debug	Button	About
+b-debug	Button	Collapse
+b-debug	Text	Debug
+b-debug	Text	Log Level
+b-debug	Button	More information
+b-debug	Button	Debug
+b-debug	Text	Preview What's New
+b-debug	Button	More information
+b-debug	Button	Preview
+b-debug	Text	Preview Onboarding
+b-debug	Button	More information
+b-debug	Button	Choose a screen
+b-debug	Text	Run Onboarding
+b-debug	Button	More information
+b-debug	Button	Start
+b-debug	Text	Model Migration
+b-debug	Button	More information
+b-debug	Button	Open
+b-debug	Text	Check automatically
+b-debug	Button	More information
+b-debug	Text	Sound Theme
+b-debug	Button	More information
+b-debug	Button	Marimba
+b-debug	Button	Preview sound theme (plays start then stop)
+b-debug	Text	Word Correction Threshold
+b-debug	Button	More information
+b-debug	Slider	Word Correction Threshold
+b-debug	Text	0.18
+b-debug	Text	Paste Delay (Before)
+b-debug	Button	More information
+b-debug	Slider	Paste Delay (Before)
+b-debug	Text	60ms
+b-debug	Text	Paste Delay (After)
+b-debug	Button	More information
+b-debug	Slider	Paste Delay (After)
+b-debug	Text	60ms
+b-debug	Text	Reliable Paste (Beta)
+b-debug	Button	More information
+b-debug	Text	Hold Threshold
+b-debug	Button	More information
+b-debug	Slider	Hold Threshold
+b-debug	Text	300ms
+b-debug	Button	AR Adel Arabic
+b-debug	Button	Check now
+b-debug	Text	•
+b-debug	Text	v
+b-debug	Text	0.13.28
+b-debug	Button	Minimize
+b-debug	Button	Maximize
+b-debug	Button	Close
+b-lab	Pane	TAURI_DRAG_RESIZE_WINDOW
+b-lab	Pane	A Whisper
+b-lab	Pane	A Whisper - Web content
+b-lab	Document	A Whisper
+b-lab	Button	General
+b-lab	Button	History
+b-lab	Button	Models
+b-lab	Button	Advanced
+b-lab	Button	Characters
+b-lab	Button	Debug
+b-lab	Button	Lab
+b-lab	Button	About
+b-lab	Button	Collapse
+b-lab	Text	Lab
+b-lab	Text	Experiments still being tried. Each one has its own switch, and the ones you turn off stay off.
+b-lab	Text	Experiments
+b-lab	Text	Custom terms
+b-lab	Button	More information
+b-lab	CheckBox	Custom terms
+b-lab	Text	Correct English words
+b-lab	Button	More information
+b-lab	CheckBox	Correct English words
+b-lab	Text	System Audio
+b-lab	Button	More information
+b-lab	CheckBox	System Audio
+b-lab	Text	Your terms
+b-lab	Edit	The term as you want it written
+b-lab	Edit	What it comes back as, comma separated
+b-lab	Button	Add term
+b-lab	ListItem	AR ADELكاس العربEditRemove
+b-lab	Text	AR ADEL
+b-lab	Text	كاس العرب
+b-lab	Button	Edit
+b-lab	Button	Remove AR ADEL
+b-lab	Text	Matching ignores Arabic diacritics and the spellings you list as mishearings; the term itself keeps its exact letters, so "علي" and "على" stay different words. Up to six words per term, and a prefix like ال or و is matched too, so you do not need to list those forms.
+b-lab	Text	What it changed
+b-lab	Button	AR Adel Arabic
+b-lab	Button	Check now
+b-lab	Text	•
+b-lab	Text	v
+b-lab	Text	0.13.28
+b-lab	Button	Minimize
+b-lab	Button	Maximize
+b-lab	Button	Close
+b-lab-terms-on	Pane	TAURI_DRAG_RESIZE_WINDOW
+b-lab-terms-on	Pane	A Whisper
+b-lab-terms-on	Pane	A Whisper - Web content
+b-lab-terms-on	Document	A Whisper
+b-lab-terms-on	Button	General
+b-lab-terms-on	Button	History
+b-lab-terms-on	Button	Models
+b-lab-terms-on	Button	Advanced
+b-lab-terms-on	Button	Characters
+b-lab-terms-on	Button	Debug
+b-lab-terms-on	Button	Lab
+b-lab-terms-on	Button	About
+b-lab-terms-on	Button	Collapse
+b-lab-terms-on	Text	General
+b-lab-terms-on	Text	Lab
+b-lab-terms-on	Text	Show the Lab
+b-lab-terms-on	Button	More information
+b-lab-terms-on	CheckBox	Show the Lab
+b-lab-terms-on	Text	Dictation
+b-lab-terms-on	Text	Transcribe Shortcut
+b-lab-terms-on	Button	More information
+b-lab-terms-on	Text	Ctrl + Space
+b-lab-terms-on	Text	Shortcut Behavior
+b-lab-terms-on	Button	More information
+b-lab-terms-on	Button	Auto
+b-lab-terms-on	Text	Cancel Shortcut
+b-lab-terms-on	Button	More information
+b-lab-terms-on	Text	Escape
+b-lab-terms-on	Text	Languages
+b-lab-terms-on	Text	Preferred Languages
+b-lab-terms-on	Button	More information
+b-lab-terms-on	Text	English
+b-lab-terms-on	Button	Add another
+b-lab-terms-on	Text	AR Adel Arabic Settings
+b-lab-terms-on	Text	Language
+b-lab-terms-on	Button	More information
+b-lab-terms-on	Button	Auto
+b-lab-terms-on	Text	Sound
+b-lab-terms-on	Button	AR Adel Arabic
+b-lab-terms-on	Button	Check now
+b-lab-terms-on	Text	•
+b-lab-terms-on	Text	v
+b-lab-terms-on	Text	0.13.28
+b-lab-terms-on	Button	Minimize
+b-lab-terms-on	Button	Maximize
+b-lab-terms-on	Button	Close
+b-about	Pane	TAURI_DRAG_RESIZE_WINDOW
+b-about	Pane	A Whisper
+b-about	Pane	A Whisper - Web content
+b-about	Document	A Whisper
+b-about	Button	General
+b-about	Button	History
+b-about	Button	Models
+b-about	Button	Advanced
+b-about	Button	Characters
+b-about	Button	Debug
+b-about	Button	Lab
+b-about	Button	About
+b-about	Button	Collapse
+b-about	Text	About
+b-about	Text	Updates
+b-about	Text	Version
+b-about	Button	More information
+b-about	Text	v
+b-about	Text	0.13.28
+b-about	Text	Check for updates
+b-about	Button	More information
+b-about	Button	Check now
+b-about	Text	Check automatically
+b-about	Button	More information
+b-about	CheckBox	Check automatically
+b-about	Text	Appearance
+b-about	Text	Application Language
+b-about	Button	More information
+b-about	Button	English (English)
+b-about	Text	Application Theme
+b-about	Button	More information
+b-about	Button	Dark
+b-about	Text	Window layout
+b-about	Button	More information
+b-about	Button	Rail
+b-about	Button	More details
+b-about	Hyperlink	GitHub
+b-about	Image	AR ADEL
+b-about	Button	AR Adel Arabic
+b-about	Button	Check now
+b-about	Text	•
+b-about	Text	v
+b-about	Text	0.13.28
+b-about	Button	Minimize
+b-about	Button	Maximize
+b-about	Button	Close
