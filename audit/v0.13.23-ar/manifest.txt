@@ -7,30 +7,30 @@ language: ar
 window: 720 x 600 (client area)
 client origin: 0,0 (clicks and wheel placed from here)
 asked width: as remembered
-taken: 2027-01-01T16:42:59.9242295+00:00
+taken: 2027-01-02T11:45:33.8742049+00:00
 
 photographs:
-  r-general.png  26.6 KB
-  r-general-bottom.png  29.6 KB
-  r-history.png  16.3 KB
-  r-history-bottom.png  16.3 KB
-  r-systemaudio.png  24.6 KB
-  r-systemaudio-bottom.png  23.1 KB
-  r-models.png  36.9 KB
-  r-models-bottom.png  36 KB
-  r-models-legend.png  42.7 KB
-  r-advanced.png  33.5 KB
-  r-advanced-bottom.png  34.2 KB
-  r-postprocess.png  32.3 KB
-  r-postprocess-bottom.png  30.9 KB
-  r-debug.png  35.4 KB
-  r-debug-bottom.png  27 KB
-  r-about.png  36.2 KB
-  r-about-bottom.png  44.3 KB
-  r-about-more-details.png  28.7 KB
-  r-about-more-details-bottom.png  47.4 KB
-  r-rail-collapsed.png  24 KB
-  r-rail-reopened.png  28.9 KB
+  r-general.png  26.9 KB
+  r-general-bottom.png  29.9 KB
+  r-history.png  16.7 KB
+  r-history-bottom.png  16.7 KB
+  r-systemaudio.png  24.9 KB
+  r-systemaudio-bottom.png  23.4 KB
+  r-models.png  37.3 KB
+  r-models-bottom.png  36.4 KB
+  r-models-legend.png  43 KB
+  r-advanced.png  33.8 KB
+  r-advanced-bottom.png  34.5 KB
+  r-postprocess.png  32.6 KB
+  r-postprocess-bottom.png  31.2 KB
+  r-debug.png  35.7 KB
+  r-debug-bottom.png  27.3 KB
+  r-about.png  36.8 KB
+  r-about-bottom.png  45 KB
+  r-about-more-details.png  29.3 KB
+  r-about-more-details-bottom.png  47.6 KB
+  r-rail-collapsed.png  24.6 KB
+  r-rail-reopened.png  29.4 KB
 
 notes:
   layout dropdown not found by name

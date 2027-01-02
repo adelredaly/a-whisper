@@ -44,7 +44,7 @@ r-general	Button	More information
 r-general	Slider	مستوى الصوت
 r-general	Text	100%
 r-general	Button	اختر نموذجًا
-r-general	Button	اتحقق دلوقتي
+r-general	Button	تحديث متاح
 r-general	Text	•
 r-general	Text	v
 r-general	Text	0.13.23
@@ -69,7 +69,7 @@ r-history	Button	نسخ ملف
 r-history	Button	فتح مجلد التسجيلات
 r-history	Text	لا يوجد تفريغ صوتي بعد. ابدأ التسجيل لبناء سجلك!
 r-history	Button	اختر نموذجًا
-r-history	Button	اتحقق دلوقتي
+r-history	Button	تحديث متاح
 r-history	Text	•
 r-history	Text	v
 r-history	Text	0.13.23
@@ -106,7 +106,7 @@ r-systemaudio	Text	ابدأ تسجيلًا، أو اختر واحدًا من ا�
 r-systemaudio	Text	جاهز
 r-systemaudio	Text	التسجيلات
 r-systemaudio	Button	اختر نموذجًا
-r-systemaudio	Button	اتحقق دلوقتي
+r-systemaudio	Button	تحديث متاح
 r-systemaudio	Text	•
 r-systemaudio	Text	v
 r-systemaudio	Text	0.13.23
@@ -148,7 +148,7 @@ r-models	RadioButton	Cohere Transcribe Arabic Q8_0 Best for Arabic and Arabic/En
 r-models	RadioButton	Nemotron Streaming 3.5 معاينة مباشرة Q8_0 Fast and accurate transcription in many European languages C− 716 MB
 r-models	Image	معاينة مباشرة
 r-models	Button	اختر نموذجًا
-r-models	Button	اتحقق دلوقتي
+r-models	Button	تحديث متاح
 r-models	Text	•
 r-models	Text	v
 r-models	Text	0.13.23
@@ -199,7 +199,7 @@ r-advanced	Text	إرسال تلقائي
 r-advanced	Button	More information
 r-advanced	Button	إيقاف
 r-advanced	Button	اختر نموذجًا
-r-advanced	Button	اتحقق دلوقتي
+r-advanced	Button	تحديث متاح
 r-advanced	Text	•
 r-advanced	Text	v
 r-advanced	Text	0.13.23
@@ -245,7 +245,7 @@ r-postprocess	Button	اختر شخصية
 r-postprocess	Button	إنشاء شخصية جديدة
 r-postprocess	Text	اختر شخصية من فوق لعرض تفاصيلها وتعديلها.
 r-postprocess	Button	اختر نموذجًا
-r-postprocess	Button	اتحقق دلوقتي
+r-postprocess	Button	تحديث متاح
 r-postprocess	Text	•
 r-postprocess	Text	v
 r-postprocess	Text	0.13.23
@@ -306,7 +306,7 @@ r-debug	Button	More information
 r-debug	Slider	حد الضغط المطوّل
 r-debug	Text	300ms
 r-debug	Button	اختر نموذجًا
-r-debug	Button	اتحقق دلوقتي
+r-debug	Button	تحديث متاح
 r-debug	Text	•
 r-debug	Text	v
 r-debug	Text	0.13.23
@@ -334,7 +334,7 @@ r-about	Text	v
 r-about	Text	0.13.23
 r-about	Text	التحقق من التحديثات
 r-about	Button	More information
-r-about	Button	اتحقق دلوقتي
+r-about	Button	تحديث متاح
 r-about	Text	التحقق من وجود تحديثات
 r-about	Button	More information
 r-about	CheckBox	التحقق من وجود تحديثات
@@ -351,7 +351,7 @@ r-about	Button	عمودي
 r-about	Button	مزيد من التفاصيل
 r-about	Image	AR ADEL
 r-about	Button	اختر نموذجًا
-r-about	Button	اتحقق دلوقتي
+r-about	Button	تحديث متاح
 r-about	Text	•
 r-about	Text	v
 r-about	Text	0.13.23

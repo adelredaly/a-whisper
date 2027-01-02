@@ -42,7 +42,7 @@ a-general	Button	More information
 a-general	Slider	Volume
 a-general	Text	100%
 a-general	Button	Choose a model
-a-general	Button	Check now
+a-general	Button	Update available
 a-general	Text	•
 a-general	Text	v
 a-general	Text	0.13.23
@@ -65,7 +65,7 @@ a-history	Button	Transcribe File
 a-history	Button	Open Recordings Folder
 a-history	Text	No transcriptions yet. Start recording to build your history!
 a-history	Button	Choose a model
-a-history	Button	Check now
+a-history	Button	Update available
 a-history	Text	•
 a-history	Text	v
 a-history	Text	0.13.23
@@ -100,7 +100,7 @@ a-systemaudio	Text	Record a take, or pick one below to read it here.
 a-systemaudio	Text	Ready
 a-systemaudio	Text	RECORDINGS
 a-systemaudio	Button	Choose a model
-a-systemaudio	Button	Check now
+a-systemaudio	Button	Update available
 a-systemaudio	Text	•
 a-systemaudio	Text	v
 a-systemaudio	Text	0.13.23
@@ -140,7 +140,7 @@ a-models	RadioButton	Qwen3-ASR 1.7B More accurate Top accuracy across languages.
 a-models	RadioButton	Cohere Transcribe 2 Nano Fast, accurate dictation in 14 languages on any hardware A− 503 MB
 a-models	RadioButton	Parakeet TDT 0.6B v2 Excellent English only model, runs on any hardware A− 695 MB
 a-models	Button	Choose a model
-a-models	Button	Check now
+a-models	Button	Update available
 a-models	Text	•
 a-models	Text	v
 a-models	Text	0.13.23
@@ -189,7 +189,7 @@ a-advanced	Text	Auto Submit
 a-advanced	Button	More information
 a-advanced	Button	Off
 a-advanced	Button	Choose a model
-a-advanced	Button	Check now
+a-advanced	Button	Update available
 a-advanced	Text	•
 a-advanced	Text	v
 a-advanced	Text	0.13.23
@@ -215,7 +215,7 @@ a-about	Text	v
 a-about	Text	0.13.23
 a-about	Text	Check for updates
 a-about	Button	More information
-a-about	Button	Check now
+a-about	Button	Update available
 a-about	Text	Check automatically
 a-about	Button	More information
 a-about	CheckBox	Check automatically
@@ -232,7 +232,7 @@ a-about	Button	Rail
 a-about	Button	More details
 a-about	Image	AR ADEL
 a-about	Button	Choose a model
-a-about	Button	Check now
+a-about	Button	Update available
 a-about	Text	•
 a-about	Text	v
 a-about	Text	0.13.23
@@ -285,7 +285,7 @@ b-general	Button	More information
 b-general	Slider	Volume
 b-general	Text	100%
 b-general	Button	Choose a model
-b-general	Button	Check now
+b-general	Button	Update available
 b-general	Text	•
 b-general	Text	v
 b-general	Text	0.13.23
@@ -310,7 +310,7 @@ b-history	Button	Transcribe File
 b-history	Button	Open Recordings Folder
 b-history	Text	No transcriptions yet. Start recording to build your history!
 b-history	Button	Choose a model
-b-history	Button	Check now
+b-history	Button	Update available
 b-history	Text	•
 b-history	Text	v
 b-history	Text	0.13.23
@@ -347,7 +347,7 @@ b-systemaudio	Text	Record a take, or pick one below to read it here.
 b-systemaudio	Text	Ready
 b-systemaudio	Text	RECORDINGS
 b-systemaudio	Button	Choose a model
-b-systemaudio	Button	Check now
+b-systemaudio	Button	Update available
 b-systemaudio	Text	•
 b-systemaudio	Text	v
 b-systemaudio	Text	0.13.23
@@ -389,7 +389,7 @@ b-models	RadioButton	Qwen3-ASR 1.7B More accurate Q8_0 Top accuracy across langu
 b-models	RadioButton	Cohere Transcribe 2 Nano Q8_0 Fast, accurate dictation in 14 languages on any hardware A− 503 MB
 b-models	RadioButton	Parakeet TDT 0.6B v2 Q8_0 Excellent English only model, runs on any hardware A− 695 MB
 b-models	Button	Choose a model
-b-models	Button	Check now
+b-models	Button	Update available
 b-models	Text	•
 b-models	Text	v
 b-models	Text	0.13.23
@@ -440,7 +440,7 @@ b-advanced	Text	Auto Submit
 b-advanced	Button	More information
 b-advanced	Button	Off
 b-advanced	Button	Choose a model
-b-advanced	Button	Check now
+b-advanced	Button	Update available
 b-advanced	Text	•
 b-advanced	Text	v
 b-advanced	Text	0.13.23
@@ -486,7 +486,7 @@ b-postprocess	Button	Select a character
 b-postprocess	Button	Create New Character
 b-postprocess	Text	Select a character above to view and edit its details.
 b-postprocess	Button	Choose a model
-b-postprocess	Button	Check now
+b-postprocess	Button	Update available
 b-postprocess	Text	•
 b-postprocess	Text	v
 b-postprocess	Text	0.13.23
@@ -547,7 +547,7 @@ b-debug	Button	More information
 b-debug	Slider	Hold Threshold
 b-debug	Text	300ms
 b-debug	Button	Choose a model
-b-debug	Button	Check now
+b-debug	Button	Update available
 b-debug	Text	•
 b-debug	Text	v
 b-debug	Text	0.13.23
@@ -575,7 +575,7 @@ b-about	Text	v
 b-about	Text	0.13.23
 b-about	Text	Check for updates
 b-about	Button	More information
-b-about	Button	Check now
+b-about	Button	Update available
 b-about	Text	Check automatically
 b-about	Button	More information
 b-about	CheckBox	Check automatically
@@ -592,7 +592,7 @@ b-about	Button	Rail
 b-about	Button	More details
 b-about	Image	AR ADEL
 b-about	Button	Choose a model
-b-about	Button	Check now
+b-about	Button	Update available
 b-about	Text	•
 b-about	Text	v
 b-about	Text	0.13.23
