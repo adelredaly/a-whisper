@@ -27,23 +27,19 @@ r-general	Text	اللغات المفضلة
 r-general	Button	More information
 r-general	Text	العربية
 r-general	Button	إضافة أخرى
+r-general	Text	إعدادات TinyASR English
+r-general	Text	اللغة
+r-general	Button	More information
+r-general	Button	تلقائي
 r-general	Text	الصوت
 r-general	Text	الميكروفون
 r-general	Button	More information
 r-general	Button	Default
 r-general	Text	كتم الصوت أثناء التسجيل
 r-general	Button	More information
+r-general	CheckBox	كتم الصوت أثناء التسجيل
 r-general	Text	تنبيهات صوتية
-r-general	Button	More information
-r-general	CheckBox	تنبيهات صوتية
-r-general	Text	جهاز الإخراج
-r-general	Button	More information
-r-general	Button	Default
-r-general	Text	مستوى الصوت
-r-general	Button	More information
-r-general	Slider	مستوى الصوت
-r-general	Text	100%
-r-general	Button	اختر نموذجًا
+r-general	Button	TinyASR English
 r-general	Button	اتحقق دلوقتي
 r-general	Text	•
 r-general	Text	v
@@ -68,7 +64,7 @@ r-history	Text	السجل
 r-history	Button	نسخ ملف
 r-history	Button	فتح مجلد التسجيلات
 r-history	Text	لا يوجد تفريغ صوتي بعد. ابدأ التسجيل لبناء سجلك!
-r-history	Button	اختر نموذجًا
+r-history	Button	TinyASR English
 r-history	Button	اتحقق دلوقتي
 r-history	Text	•
 r-history	Text	v
@@ -101,11 +97,12 @@ r-systemaudio	Text	Ctrl + Alt + S
 r-systemaudio	Text	الشخصيات
 r-systemaudio	ComboBox	الشخصيات
 r-systemaudio	Button	شخصية جديدة
+r-systemaudio	Text	tinyasr-en
 r-systemaudio	Text	التفريغ
 r-systemaudio	Text	ابدأ تسجيلًا، أو اختر واحدًا من الأسفل لقراءته هنا.
 r-systemaudio	Text	جاهز
 r-systemaudio	Text	التسجيلات
-r-systemaudio	Button	اختر نموذجًا
+r-systemaudio	Button	TinyASR English
 r-systemaudio	Button	اتحقق دلوقتي
 r-systemaudio	Text	•
 r-systemaudio	Text	v
@@ -140,14 +137,17 @@ r-models	Button	كيف تُقيَّم النماذج
 r-models	Group	نماذج الكلام
 r-models	Button	فتح مجلد النماذج
 r-models	Text	C:\Users\runneradmin\.cache\huggingface\hub
-r-models	Text	لا يوجد نموذج على هذا الجهاز بعد. اختر واحدًا من القائمة: سيُنزَّل ثم يُستخدم للتفريغ.
-r-models	Text	للغاتك
-r-models	RadioButton	TinyASR Arabic معاينة مباشرة Arabic, Egyptian first: 30 MB, fast on any CPU ? 30.0 MB
+r-models	RadioButton	TinyASR English معاينة مباشرة English (with Russian and Ukrainian): 32 MB, fast on any CPU ? 32.0 MB حذف TinyASR English
 r-models	Image	معاينة مباشرة
+r-models	Button	حذف TinyASR English
+r-models	RadioButton	TinyASR Arabic معاينة مباشرة Arabic, Egyptian first: 30 MB, fast on any CPU ? 30.0 MB حذف TinyASR Arabic
+r-models	Image	معاينة مباشرة
+r-models	Button	حذف TinyASR Arabic
+r-models	Text	للغاتك
 r-models	RadioButton	Cohere Transcribe 2 Nano موصى به Q8_0 Fast, accurate dictation in 14 languages on any hardware C+ 503 MB
 r-models	RadioButton	Cohere Transcribe 2 أكثر دقة Q8_0 Most accurate multilingual model in 14 languages. Best with a GPU B− 2.2 GB
 r-models	RadioButton	Cohere Transcribe Arabic Q8_0 Best for Arabic and Arabic/English speakers C+ 2.2 GB
-r-models	Button	اختر نموذجًا
+r-models	Button	TinyASR English
 r-models	Button	اتحقق دلوقتي
 r-models	Text	•
 r-models	Text	v
@@ -198,7 +198,7 @@ r-advanced	Button	عدم تعديل الحافظة
 r-advanced	Text	إرسال تلقائي
 r-advanced	Button	More information
 r-advanced	Button	إيقاف
-r-advanced	Button	اختر نموذجًا
+r-advanced	Button	TinyASR English
 r-advanced	Button	اتحقق دلوقتي
 r-advanced	Text	•
 r-advanced	Text	v
@@ -244,7 +244,7 @@ r-postprocess	Button	More information
 r-postprocess	Button	اختر شخصية
 r-postprocess	Button	إنشاء شخصية جديدة
 r-postprocess	Text	اختر شخصية من فوق لعرض تفاصيلها وتعديلها.
-r-postprocess	Button	اختر نموذجًا
+r-postprocess	Button	TinyASR English
 r-postprocess	Button	اتحقق دلوقتي
 r-postprocess	Text	•
 r-postprocess	Text	v
@@ -305,7 +305,7 @@ r-debug	Text	حد الضغط المطوّل
 r-debug	Button	More information
 r-debug	Slider	حد الضغط المطوّل
 r-debug	Text	300ms
-r-debug	Button	اختر نموذجًا
+r-debug	Button	TinyASR English
 r-debug	Button	اتحقق دلوقتي
 r-debug	Text	•
 r-debug	Text	v
@@ -351,7 +351,7 @@ r-about	Button	عمودي
 r-about	Button	مزيد من التفاصيل
 r-about	Hyperlink	GitHub
 r-about	Image	AR ADEL
-r-about	Button	اختر نموذجًا
+r-about	Button	TinyASR English
 r-about	Button	اتحقق دلوقتي
 r-about	Text	•
 r-about	Text	v

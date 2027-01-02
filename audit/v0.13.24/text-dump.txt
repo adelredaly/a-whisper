@@ -25,23 +25,19 @@ a-general	Text	Preferred Languages
 a-general	Button	More information
 a-general	Text	English
 a-general	Button	Add another
+a-general	Text	TinyASR English Settings
+a-general	Text	Language
+a-general	Button	More information
+a-general	Button	Auto
 a-general	Text	Sound
 a-general	Text	Microphone
 a-general	Button	More information
 a-general	Button	Default
 a-general	Text	Mute While Recording
 a-general	Button	More information
+a-general	CheckBox	Mute While Recording
 a-general	Text	Audio Feedback
-a-general	Button	More information
-a-general	CheckBox	Audio Feedback
-a-general	Text	Output Device
-a-general	Button	More information
-a-general	Button	Default
-a-general	Text	Volume
-a-general	Button	More information
-a-general	Slider	Volume
-a-general	Text	100%
-a-general	Button	Choose a model
+a-general	Button	TinyASR English
 a-general	Button	Check now
 a-general	Text	•
 a-general	Text	v
@@ -64,7 +60,7 @@ a-history	Text	History
 a-history	Button	Transcribe File
 a-history	Button	Open Recordings Folder
 a-history	Text	No transcriptions yet. Start recording to build your history!
-a-history	Button	Choose a model
+a-history	Button	TinyASR English
 a-history	Button	Check now
 a-history	Text	•
 a-history	Text	v
@@ -95,11 +91,12 @@ a-systemaudio	Text	Ctrl + Alt + S
 a-systemaudio	Text	Characters
 a-systemaudio	ComboBox	Characters
 a-systemaudio	Button	New character
+a-systemaudio	Text	tinyasr-en
 a-systemaudio	Text	TRANSCRIPT
 a-systemaudio	Text	Record a take, or pick one below to read it here.
 a-systemaudio	Text	Ready
 a-systemaudio	Text	RECORDINGS
-a-systemaudio	Button	Choose a model
+a-systemaudio	Button	TinyASR English
 a-systemaudio	Button	Check now
 a-systemaudio	Text	•
 a-systemaudio	Text	v
@@ -132,15 +129,18 @@ a-models	Button	How models are graded
 a-models	Group	Speech models
 a-models	Button	Open models folder
 a-models	Text	C:\Users\runneradmin\.cache\huggingface\hub
-a-models	Text	No model on this computer yet. Pick one below: it downloads, then it's used for transcription.
-a-models	Text	For your languages
-a-models	RadioButton	TinyASR English Live preview English (with Russian and Ukrainian): 32 MB, fast on any CPU ? 32.0 MB
+a-models	RadioButton	TinyASR English Live preview English (with Russian and Ukrainian): 32 MB, fast on any CPU ? 32.0 MB Delete TinyASR English
 a-models	Image	Live preview
+a-models	Button	Delete TinyASR English
+a-models	RadioButton	TinyASR Arabic Live preview Arabic, Egyptian first: 30 MB, fast on any CPU ? 30.0 MB Delete TinyASR Arabic
+a-models	Image	Live preview
+a-models	Button	Delete TinyASR Arabic
+a-models	Text	For your languages
 a-models	RadioButton	Parakeet Unified English 0.6B Recommended Live preview Best all-around choice for English dictation A− 697 MB
 a-models	Image	Live preview
 a-models	RadioButton	Qwen3-ASR 1.7B More accurate Top accuracy across languages. Best on Apple Silicon or a GPU A 2.0 GB
 a-models	RadioButton	Cohere Transcribe 2 Nano Fast, accurate dictation in 14 languages on any hardware A− 503 MB
-a-models	Button	Choose a model
+a-models	Button	TinyASR English
 a-models	Button	Check now
 a-models	Text	•
 a-models	Text	v
@@ -189,7 +189,7 @@ a-advanced	Button	Don't Modify Clipboard
 a-advanced	Text	Auto Submit
 a-advanced	Button	More information
 a-advanced	Button	Off
-a-advanced	Button	Choose a model
+a-advanced	Button	TinyASR English
 a-advanced	Button	Check now
 a-advanced	Text	•
 a-advanced	Text	v
@@ -233,7 +233,7 @@ a-about	Button	Rail
 a-about	Button	More details
 a-about	Hyperlink	GitHub
 a-about	Image	AR ADEL
-a-about	Button	Choose a model
+a-about	Button	TinyASR English
 a-about	Button	Check now
 a-about	Text	•
 a-about	Text	v
@@ -270,23 +270,19 @@ b-general	Text	Preferred Languages
 b-general	Button	More information
 b-general	Text	English
 b-general	Button	Add another
+b-general	Text	TinyASR English Settings
+b-general	Text	Language
+b-general	Button	More information
+b-general	Button	Auto
 b-general	Text	Sound
 b-general	Text	Microphone
 b-general	Button	More information
 b-general	Button	Default
 b-general	Text	Mute While Recording
 b-general	Button	More information
+b-general	CheckBox	Mute While Recording
 b-general	Text	Audio Feedback
-b-general	Button	More information
-b-general	CheckBox	Audio Feedback
-b-general	Text	Output Device
-b-general	Button	More information
-b-general	Button	Default
-b-general	Text	Volume
-b-general	Button	More information
-b-general	Slider	Volume
-b-general	Text	100%
-b-general	Button	Choose a model
+b-general	Button	TinyASR English
 b-general	Button	Check now
 b-general	Text	•
 b-general	Text	v
@@ -311,7 +307,7 @@ b-history	Text	History
 b-history	Button	Transcribe File
 b-history	Button	Open Recordings Folder
 b-history	Text	No transcriptions yet. Start recording to build your history!
-b-history	Button	Choose a model
+b-history	Button	TinyASR English
 b-history	Button	Check now
 b-history	Text	•
 b-history	Text	v
@@ -344,11 +340,12 @@ b-systemaudio	Text	Ctrl + Alt + S
 b-systemaudio	Text	Characters
 b-systemaudio	ComboBox	Characters
 b-systemaudio	Button	New character
+b-systemaudio	Text	tinyasr-en
 b-systemaudio	Text	TRANSCRIPT
 b-systemaudio	Text	Record a take, or pick one below to read it here.
 b-systemaudio	Text	Ready
 b-systemaudio	Text	RECORDINGS
-b-systemaudio	Button	Choose a model
+b-systemaudio	Button	TinyASR English
 b-systemaudio	Button	Check now
 b-systemaudio	Text	•
 b-systemaudio	Text	v
@@ -383,15 +380,17 @@ b-models	Button	How models are graded
 b-models	Group	Speech models
 b-models	Button	Open models folder
 b-models	Text	C:\Users\runneradmin\.cache\huggingface\hub
-b-models	Text	No model on this computer yet. Pick one below: it downloads, then it's used for transcription.
-b-models	Text	For your languages
-b-models	RadioButton	TinyASR English Live preview English (with Russian and Ukrainian): 32 MB, fast on any CPU ? 32.0 MB
+b-models	RadioButton	TinyASR English Live preview English (with Russian and Ukrainian): 32 MB, fast on any CPU ? 32.0 MB Delete TinyASR English
 b-models	Image	Live preview
+b-models	Button	Delete TinyASR English
+b-models	RadioButton	TinyASR Arabic Live preview Arabic, Egyptian first: 30 MB, fast on any CPU ? 30.0 MB Delete TinyASR Arabic
+b-models	Image	Live preview
+b-models	Button	Delete TinyASR Arabic
+b-models	Text	For your languages
 b-models	RadioButton	Parakeet Unified English 0.6B Recommended Live preview Q8_0 Best all-around choice for English dictation A− 697 MB
 b-models	Image	Live preview
 b-models	RadioButton	Qwen3-ASR 1.7B More accurate Q8_0 Top accuracy across languages. Best on Apple Silicon or a GPU A 2.0 GB
-b-models	RadioButton	Cohere Transcribe 2 Nano Q8_0 Fast, accurate dictation in 14 languages on any hardware A− 503 MB
-b-models	Button	Choose a model
+b-models	Button	TinyASR English
 b-models	Button	Check now
 b-models	Text	•
 b-models	Text	v
@@ -442,7 +441,7 @@ b-advanced	Button	Don't Modify Clipboard
 b-advanced	Text	Auto Submit
 b-advanced	Button	More information
 b-advanced	Button	Off
-b-advanced	Button	Choose a model
+b-advanced	Button	TinyASR English
 b-advanced	Button	Check now
 b-advanced	Text	•
 b-advanced	Text	v
@@ -488,7 +487,7 @@ b-postprocess	Button	More information
 b-postprocess	Button	Select a character
 b-postprocess	Button	Create New Character
 b-postprocess	Text	Select a character above to view and edit its details.
-b-postprocess	Button	Choose a model
+b-postprocess	Button	TinyASR English
 b-postprocess	Button	Check now
 b-postprocess	Text	•
 b-postprocess	Text	v
@@ -549,7 +548,7 @@ b-debug	Text	Hold Threshold
 b-debug	Button	More information
 b-debug	Slider	Hold Threshold
 b-debug	Text	300ms
-b-debug	Button	Choose a model
+b-debug	Button	TinyASR English
 b-debug	Button	Check now
 b-debug	Text	•
 b-debug	Text	v
@@ -595,7 +594,7 @@ b-about	Button	Rail
 b-about	Button	More details
 b-about	Hyperlink	GitHub
 b-about	Image	AR ADEL
-b-about	Button	Choose a model
+b-about	Button	TinyASR English
 b-about	Button	Check now
 b-about	Text	•
 b-about	Text	v

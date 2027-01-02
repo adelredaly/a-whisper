@@ -7,32 +7,32 @@ language: ar
 window: 720 x 600 (client area)
 client origin: 0,0 (clicks and wheel placed from here)
 asked width: as remembered
-taken: 2027-01-02T00:31:18.5444930+00:00
+taken: 2027-01-02T01:10:54.3786585+00:00
 
 photographs:
   r-general.png  26.6 KB
-  r-general-bottom.png  29.6 KB
-  r-history.png  16.3 KB
-  r-history-bottom.png  16.3 KB
-  r-systemaudio.png  24.6 KB
-  r-systemaudio-bottom.png  23.1 KB
-  r-models.png  36.2 KB
-  r-models-bottom.png  36 KB
-  r-models-legend.png  43.3 KB
-  r-advanced.png  33.5 KB
-  r-advanced-bottom.png  34.2 KB
-  r-postprocess.png  32.3 KB
-  r-postprocess-bottom.png  30.9 KB
-  r-debug.png  35.4 KB
-  r-debug-bottom.png  27 KB
-  r-about.png  36.2 KB
-  r-about-bottom.png  44.5 KB
-  r-about-more-details.png  28.7 KB
-  r-about-more-details-bottom.png  47.4 KB
-  r-rail-collapsed.png  24 KB
-  r-rail-reopened.png  28.9 KB
+  r-general-bottom.png  31.9 KB
+  r-history.png  16.5 KB
+  r-history-bottom.png  16.5 KB
+  r-systemaudio.png  25 KB
+  r-systemaudio-bottom.png  23.6 KB
+  r-models.png  35.8 KB
+  r-models-bottom.png  36.2 KB
+  r-models-legend.png  42.6 KB
+  r-advanced.png  33.7 KB
+  r-advanced-bottom.png  34.3 KB
+  r-postprocess.png  32.4 KB
+  r-postprocess-bottom.png  31.1 KB
+  r-debug.png  35.6 KB
+  r-debug-bottom.png  27.2 KB
+  r-about.png  36.5 KB
+  r-about-bottom.png  44.6 KB
+  r-about-more-details.png  28.9 KB
+  r-about-more-details-bottom.png  47.5 KB
+  r-rail-collapsed.png  24.2 KB
+  r-rail-reopened.png  29.1 KB
 
 notes:
   layout dropdown not found by name
   collapse control reached by position (not by name)
-  48 labels are still in English while the app is in 'ar' - see latin-strings.txt
+  60 labels are still in English while the app is in 'ar' - see latin-strings.txt

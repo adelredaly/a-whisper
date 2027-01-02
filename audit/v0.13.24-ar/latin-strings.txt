@@ -1,25 +1,34 @@
 r-general	TAURI_DRAG_RESIZE_WINDOW
 r-general	More information
+r-general	إعدادات TinyASR English
 r-general	Default
+r-general	TinyASR English
 r-general	Minimize
 r-general	Maximize
 r-general	Close
 r-history	TAURI_DRAG_RESIZE_WINDOW
+r-history	TinyASR English
 r-history	Minimize
 r-history	Maximize
 r-history	Close
 r-systemaudio	TAURI_DRAG_RESIZE_WINDOW
 r-systemaudio	More information
+r-systemaudio	tinyasr-en
+r-systemaudio	TinyASR English
 r-systemaudio	Minimize
 r-systemaudio	Maximize
 r-systemaudio	Close
 r-models	TAURI_DRAG_RESIZE_WINDOW
 r-models	ar
+r-models	حذف TinyASR English
+r-models	حذف TinyASR Arabic
+r-models	TinyASR English
 r-models	Minimize
 r-models	Maximize
 r-models	Close
 r-advanced	TAURI_DRAG_RESIZE_WINDOW
 r-advanced	More information
+r-advanced	TinyASR English
 r-advanced	Minimize
 r-advanced	Maximize
 r-advanced	Close
@@ -29,6 +38,7 @@ r-postprocess	API
 r-postprocess	احصل على مفتاح API
 r-postprocess	مفتاح API
 r-postprocess	sk-...
+r-postprocess	TinyASR English
 r-postprocess	Minimize
 r-postprocess	Maximize
 r-postprocess	Close
@@ -36,6 +46,7 @@ r-debug	TAURI_DRAG_RESIZE_WINDOW
 r-debug	More information
 r-debug	Debug
 r-debug	Preview sound theme (plays start then stop)
+r-debug	TinyASR English
 r-debug	Minimize
 r-debug	Maximize
 r-debug	Close
@@ -43,6 +54,7 @@ r-about	TAURI_DRAG_RESIZE_WINDOW
 r-about	More information
 r-about	العربية (Arabic)
 r-about	AR ADEL
+r-about	TinyASR English
 r-about	Minimize
 r-about	Maximize
 r-about	Close
