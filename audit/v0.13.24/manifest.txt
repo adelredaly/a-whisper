@@ -7,7 +7,7 @@ language: en
 window: 720 x 600 (client area)
 client origin: 0,0 (clicks and wheel placed from here)
 asked width: as remembered
-taken: 2027-01-02T01:09:29.5907738+00:00
+taken: 2027-01-02T02:45:00.2372122+00:00
 
 photographs:
   a-general.png  27.7 KB
@@ -21,8 +21,8 @@ photographs:
   a-models-legend.png  42.8 KB
   a-advanced.png  35.1 KB
   a-advanced-bottom.png  31.5 KB
-  a-about.png  36.8 KB
-  a-about-bottom.png  45.2 KB
+  a-about.png  36.7 KB
+  a-about-bottom.png  45.1 KB
   a-about-more-details.png  30.2 KB
   a-about-more-details-bottom.png  48.7 KB
   a-dropdown-open.png  31.6 KB
